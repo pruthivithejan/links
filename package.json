@@ -14,7 +14,8 @@
     "prepare": "vp config --no-agent"
   },
   "dependencies": {
-    "astro": "7.4.12",
+    "@anaarsonist/ruido": "0.1.0",
+    "astro": "7.5.2",
     "html-to-image": "1.11.13",
     "uqr": "0.1.3"
   },

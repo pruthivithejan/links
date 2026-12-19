@@ -149,6 +149,7 @@ Review the configured links, email address, footer repository, and profile intro
 - Local fonts live in `src/assets/fonts/`. Theme Lab modes, palettes, fonts, avatar presets, and font loading are registered in `src/features/theme/registry.ts`.
 - Theme Lab markup and styles live in `src/components/ThemeLab.astro`; validated preferences and browser behavior live in `src/features/theme/`. The head script normalizes stored preferences once, then the controller reads that same state. Choices persist in browser local storage under `links:theme-lab:v1`; they do not edit source files or change the default theme for other visitors. Use Reset when checking source defaults.
 - Theme Lab and its trigger have opaque surfaces. On mobile below `48rem`, the trigger sits at the bottom right and the panel opens upward to the viewport width minus the page's left and right padding, using `calc()` and safe-area insets. Desktop retains a compact panel at the top right.
+- Theme Lab also offers Ruido interaction sounds. They are on by default and the visitor's choice is stored separately under `links:sound:v1`.
 - `--page-inline-padding` is shared by the page and the mobile panel: `1rem` by default, `1.5rem` from `40rem`, and `6rem` from `48rem`. Update this shared variable when changing the page gutters.
 - To ship a fixed design, set the `DEFAULT_*` values and source tokens for the intended look, then remove the `ThemeLab` component and its trigger from `src/pages/index.astro` and `src/pages/share.astro`.
 
@@ -160,7 +161,7 @@ The included `.github/workflows/deploy.yml` deploys to GitHub Pages on pushes to
 
 ### 7. Share your profile
 
-`/share/` reuses the hero profile and theme. The QR is generated at build time with `uqr` and opens `share/` relative to `siteUrl`. The “All links” button returns to the homepage. Contact rows reuse the quick links, email/telephone links from the other lists, and the first HTTP(S) rich or small link with the `link` icon. Do not duplicate these details in a separate profile.
+`/share/` reuses the hero profile and theme. The QR is generated at build time with `uqr` and opens the homepage at `siteUrl`. The “All links” button returns to the homepage, and “Copy link” copies the share page URL.
 
 Theme Lab on this page adds module shape, corner shape, and ink/theme color controls. The registry owns their options and defaults; the head script and controller restore the same validated state. QR preferences use the existing browser storage key and Reset/Surprise me behavior. Keep the QR's white background, four-module quiet zone, fixed timing/alignment modules, and dark foreground when styling it. “Save card” captures `[data-share-card]` as a PNG with `html-to-image`, preserving the current profile, theme, and QR appearance. Keep navigation, action buttons, and Theme Lab outside the saved image. Show copy/save feedback within the buttons, with accessible live labels.
 

@@ -205,6 +205,24 @@ const { showQrControls = false } = Astro.props;
           </div>
         </div>
       </div>
+      <div class="tl-section" data-sound-settings hidden>
+        <span class="tl-label">Sound</span>
+        <div class="tl-toggles">
+          <div class="tl-toggle">
+            <span class="tl-toggle__label">Interaction sounds</span>
+            <button
+              type="button"
+              class="tl-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Interaction sounds"
+              data-sound-toggle
+            >
+              <span class="tl-switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
       {showQrControls && (
         <div class="tl-section">
           <span class="tl-label">QR code</span>
@@ -277,6 +295,8 @@ const { showQrControls = false } = Astro.props;
     </svg>
   </button>
 </aside>
+
+<script src="../features/sound/controller.ts"></script>
 
 <style>
   .theme-lab {
