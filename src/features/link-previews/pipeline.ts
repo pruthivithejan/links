@@ -7,12 +7,7 @@ import { getKind, getUsername, parseLink } from "./routing.ts";
 /* oxlint-disable promise/prefer-await-to-then, unicorn/no-useless-undefined -- These catches are Zod validation fallbacks, not promises. */
 const optionalText = z.string().trim().min(1).optional().catch(undefined);
 
-const optionalCount = z
-  .number()
-  .finite()
-  .nonnegative()
-  .optional()
-  .catch(undefined);
+const optionalCount = z.number().nonnegative().optional().catch(undefined);
 
 const imageSchema = z.union([
   z.string().transform((url) => ({ url })),

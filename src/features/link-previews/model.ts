@@ -2,7 +2,7 @@ import { z } from "astro/zod";
 
 import type { LinkCard } from "../../content/schemas.ts";
 
-const countSchema = z.union([z.number().finite().nonnegative(), z.string()]);
+const countSchema = z.union([z.number().nonnegative(), z.string()]);
 
 const contributionDaySchema = z.object({
   count: z.number().int().nonnegative(),
