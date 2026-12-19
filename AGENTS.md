@@ -13,8 +13,9 @@ bun run prebuild                    # Fetch and cache public link metadata
 bun run build                       # Refresh metadata, then build dist/
 bun run preview                     # Serve the production build
 bun run check                       # Vite+ formatting and lint checks
+bunx tsrs --noEmit                  # Type-check with tsrs
 bun run astro build                 # Build using the existing metadata cache
-node --test scripts/card-preview.test.mts  # Metadata parsing and cache tests
+bunx vp test                        # Preview parsing and cache tests
 ```
 
 `bun run build` runs the `prebuild` lifecycle script. `bun run dev` and a direct Astro build do not refresh previews automatically. Run `bun run prebuild` after changing URLs during development.
@@ -139,6 +140,8 @@ Check for an existing SVG before adding one. Use a clean SVG with a `viewBox`, c
 
 The page title, meta description, and light/dark favicon paths are configured in `src/content/personal/profile.json`. Replace the favicon artwork in `public/` or point `favicon.light` and `favicon.dark` to your own assets; the current profile uses `public/pruthivi.svg` and `public/pruthivi-light.svg`.
 
+The social preview image is generated as `/og.png` at build time from the profile heading, site URL, and GitHub avatar. `src/pages/og.png.ts` renders the dark template using Satori and Sharp; if the avatar cannot be fetched, it falls back to an initial. Open Graph and X metadata are set in `src/layouts/Layout.astro`.
+
 Review the configured links, email address, footer repository, and profile introduction for the original owner's information. Keep the project license and attribution intact.
 
 ### 5. Customize the theme
@@ -175,7 +178,7 @@ Theme Lab on this page adds module shape, corner shape, and ink/theme color cont
 - When a fetch fails or a site blocks public access, keep any previously fetched metadata for that exact URL. Without cached details, omit unavailable bios, locations, counts, and contribution data. Zero is a valid fetched count.
 - A missing or failed social avatar may reuse an avatar fetched for another configured card or link. Reuse only the image; never copy another account's name, bio, location, or metrics. If no avatar is available, retain the component's icon or initials where provided.
 - Removed URLs are pruned from the cache. New owners should refresh it after replacing the original links.
-- Rich previews render from the build cache; they do not call metadata APIs in the browser. Remote images and fonts still load when someone visits the page.
+- Rich previews render from the build cache. On the homepage, GitHub contribution activity and X follower/following counts also refresh in the browser on load and every five minutes while the page is visible. These public provider requests may fail or return cached data; retain the build-time values when they do. Other preview details still use the build cache. Remote images and fonts also load when someone visits the page.
 
 There is no active Microlink hovercard pipeline, `fetch-link-previews.mjs`, or `src/data/link-previews.json`. Do not restore these older paths when making changes. A blocked site may render better as an authored small card.
 
@@ -201,10 +204,11 @@ There is no active Microlink hovercard pipeline, `fetch-link-previews.mjs`, or `
 | `src/layouts/Layout.astro` | HTML wrapper, profile metadata and icons, font loading, and initial theme restoration |
 | `src/pages/index.astro` | Page section composition and footer |
 | `src/pages/share.astro` | Share profile layout and contact links |
+| `src/pages/og.png.ts` | Build-time social preview image |
 | `src/components/ShareQr.astro` | Build-time QR encoding and themed SVG rendering |
 | `src/features/share/` | Contact selection and share/copy/download behavior |
 | `src/styles/global.css` | Shared theme, layout, typography, and motion styles |
-| `scripts/card-preview.test.mts` | Preview parsing and cache regression tests |
+| `tests/` | Preview parsing, cache, and live-data regression tests |
 | `astro.config.mjs` | Astro and Tailwind Vite plugin configuration |
 | `vite.config.ts` | Vite+ formatting, lint, and staged-file checks |
 
@@ -223,7 +227,7 @@ Reuse these primitives for new UI instead of re-adding card, button, icon, avata
 - Give interactive elements descriptive classes, data attributes, or unique IDs. Preserve keyboard access, focus restoration, ARIA state, and reduced-motion behavior.
 - For URL or link-list edits, run `bun run build` to refresh previews and validate the site. Review generated cache changes along with the content.
 - For component, schema, or styling edits that do not change URLs, run `bun run astro build` with the existing cache, plus `bun run check`.
-- When changing metadata fetching or parsing, also run `node --test scripts/card-preview.test.mts` and exercise the refresh. Network failures should warn and preserve usable cached data rather than break the site build.
+- When changing metadata fetching or parsing, also run `bunx vp test` and exercise the refresh. Network failures should warn and preserve usable cached data rather than break the site build.
 - Documentation-only changes need formatting checks, not a metadata refresh.
 - The site owner handles visual checks. Do not launch or automate a browser unless explicitly asked.
 

@@ -2,8 +2,8 @@
 
 @font-face {
   font-family: "Switzer-Regular";
-  src: url("../assets/fonts/Switzer-Regular.woff2") format("woff2");
-  font-weight: 400;
+  src: url("../assets/fonts/Switzer-Variable.ttf") format("truetype");
+  font-weight: 100 900;
   font-display: swap;
   font-style: normal;
 }
