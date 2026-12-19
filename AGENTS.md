@@ -12,7 +12,7 @@ bun run dev                         # Local development
 bun run prebuild                    # Fetch and cache public link metadata
 bun run build                       # Refresh metadata, then build dist/
 bun run preview                     # Serve the production build
-bun run check                       # Vite+ formatting and lint checks
+bun run check                       # Vite+ checks, tsrs, and Outtrue Astro template lint
 bunx tsrs --noEmit                  # Type-check with tsrs
 bun run astro build                 # Build using the existing metadata cache
 bunx vp test                        # Preview parsing and cache tests
@@ -41,6 +41,7 @@ Edit `src/content/personal/profile.json`:
   "githubUsername": "yourhandle",
   "profileName": "Your Name",
   "profileBio": "A short introduction to what you do.",
+  "phone": "+15551234567",
   "siteUrl": "https://links.example.com/",
   "codeRepository": "links"
 }
@@ -49,6 +50,7 @@ Edit `src/content/personal/profile.json`:
 - `heading` sets the page title; `description` supplies the meta description.
 - `favicon.light` and `favicon.dark` set the SVG paths for light and dark color schemes.
 - `profileName` and `profileBio` supply the hero name and introduction. Both are optional; the name falls back to `githubUsername`.
+- `phone` is optional and supplies the public contact card's telephone number. Use the international format, including the leading `+`.
 - `siteUrl` is the full public homepage URL, including the protocol and any deployment subpath. It supplies the `/share/` QR destination and Astro's `site` setting. Replace it when cloning the repo; it does not set Astro's `base`.
 - `githubUsername` supplies the hero's remote GitHub avatar and the owner in the footer repository URL.
 - `codeRepository` supplies the repository name used by the footer GitHub icon. It does not configure the deployment base path.
@@ -165,9 +167,9 @@ The included `.github/workflows/deploy.yml` deploys to GitHub Pages on pushes to
 
 ### 7. Share your profile
 
-`/share/` reuses the hero profile and theme. The QR is generated at build time with `uqr` and opens the homepage at `siteUrl`. The “All links” button returns to the homepage, and “Copy link” copies the share page URL.
+`/share/` reuses the hero profile and theme. Its swipeable QR carousel has a homepage QR and a contact-card QR, both generated at build time with `uqr`. The second QR opens the public `/contact.vcf` file, generated from the profile name, optional bio and phone, email and telephone links, and HTTP(S) links in the configured lists. Duplicate details are removed; do not infer phone numbers from usernames. Anyone with the URL can access the file, and how it opens or imports depends on the scanning device. The “All links” button returns to the homepage, and “Copy link” copies the share page URL.
 
-Theme Lab on this page adds module shape, corner shape, and ink/theme color controls. The registry owns their options and defaults; the head script and controller restore the same validated state. QR preferences use the existing browser storage key and Reset/Surprise me behavior. Keep the QR's white background, four-module quiet zone, fixed timing/alignment modules, and dark foreground when styling it. “Save card” captures `[data-share-card]` as a PNG with `html-to-image`, preserving the current profile, theme, and QR appearance. Keep navigation, action buttons, and Theme Lab outside the saved image. Show copy/save feedback within the buttons, with accessible live labels.
+Theme Lab on this page adds module shape, corner shape, and ink/theme color controls. The registry owns their options and defaults; the head script and controller restore the same validated state. QR preferences use the existing browser storage key and Reset/Surprise me behavior. Keep each QR's white background, four-module quiet zone, fixed timing/alignment modules, and dark foreground when styling it. “Save card” captures `[data-share-card]` as a PNG with `html-to-image`, preserving the current profile, theme, and selected QR. Keep navigation, carousel controls, action buttons, and Theme Lab outside the saved image. Show copy/save feedback within the buttons, with accessible live labels.
 
 ## Fetched preview data
 
@@ -192,6 +194,7 @@ There is no active Microlink hovercard pipeline, `fetch-link-previews.mjs`, or `
 | `src/components/QuickLinks.astro` | Compact link pills |
 | `src/components/LinkCards.astro` | Rich-card routing and fetched metadata |
 | `src/components/ui/` | Reusable Button, Card family, CopyButton, Avatar, Icon, and PreviewImage primitives, plus the initials helper |
+| `src/components/ui/INDEX.md` | Index of reusable UI primitives |
 | `src/components/cards/` | GitHub, X, LinkedIn, Facebook, Instagram, and website rich cards, now built on the `ui` primitives with no shared CardShell |
 | `src/features/link-previews/` | Preview schemas, provider parsing/fetching, cache updates, routing, and generated cache |
 | `src/components/SmallLinks.astro` | Small-card layout |
@@ -207,11 +210,14 @@ There is no active Microlink hovercard pipeline, `fetch-link-previews.mjs`, or `
 | `src/pages/share.astro` | Share profile layout and contact links |
 | `src/pages/og.png.ts` | Build-time social preview image |
 | `src/components/ShareQr.astro` | Build-time QR encoding and themed SVG rendering |
-| `src/features/share/` | Contact selection and share/copy/download behavior |
+| `src/components/ShareQrCarousel.astro` | Accessible homepage/contact QR carousel |
+| `src/pages/contact.vcf.ts` | Build-time public vCard endpoint |
+| `src/features/share/` | Contact selection, vCard generation, carousel, and share/copy/download behavior |
 | `src/styles/global.css` | Shared theme, layout, typography, and motion styles |
 | `tests/` | Preview parsing, cache, and live-data regression tests |
 | `astro.config.mjs` | Astro and Tailwind Vite plugin configuration |
-| `vite.config.ts` | Vite+ formatting, lint, and staged-file checks |
+| `vite.config.ts` | Vite+ formatting, Outtrue rules, alias resolution, and staged-file checks |
+| `scripts/lint-astro.mts` | Applies the same Outtrue rules to Astro markup |
 
 ### UI primitives
 
@@ -227,6 +233,8 @@ Reuse these primitives for new UI instead of re-adding card, button, icon, avata
 - Whenever a project change affects the setup, features, customization, verification, or deployment described in the Build Your Own prompt, update the prompt between the markers in this file as the final documentation step. Keep this guide and the copied prompt aligned with the current project.
 - Keep `src/content/schemas.ts`, the validated registry, and component props in sync when introducing new content options.
 - Give interactive elements descriptive classes, data attributes, or unique IDs. Preserve keyboard access, focus restoration, ARIA state, and reduced-motion behavior.
+- Use Tailwind utilities and shared theme tokens for component styling. Run the full Outtrue preset through Vite+ for scripts and through the Astro parser for markup; `bun run check` runs both and type-checks with tsrs. Project-specific primitive class allowances live in `vite.config.ts`. Keep meaningful safety, QR, and export comments intact.
+- Use the `@/` alias from `tsconfig.json` for imports within `src/` and tests. Keep relative imports in the metadata scripts and their dependencies, which execute directly in Node and cannot resolve TypeScript aliases, and for files outside `src/`.
 - For URL or link-list edits, run `bun run build` to refresh previews and validate the site. Review generated cache changes along with the content.
 - For component, schema, or styling edits that do not change URLs, run `bun run astro build` with the existing cache, plus `bun run check`.
 - When changing metadata fetching or parsing, also run `bunx vp test` and exercise the refresh. Network failures should warn and preserve usable cached data rather than break the site build.
@@ -246,6 +254,7 @@ Work step by step. Ask me one short group of questions at a time, wait for my an
 1. Profile
 
 - Ask for my display name, GitHub username, one-sentence bio, page title, meta description, and a short closing slogan with the words you should highlight.
+- Ask for an optional phone number in international format for the public contact card. Do not infer a phone number from a username.
 - Ask whether to keep the GitHub avatar or use a different image URL.
 - Ask for a favicon preference only if I already have artwork; otherwise keep the template favicon for now.
 
@@ -271,10 +280,12 @@ Work step by step. Ask me one short group of questions at a time, wait for my an
 4. Build and verify
 
 - Replace `src/content/personal/profile.json`, then fill all three link lists. Remove template links and the original owner's details.
-- Run `bun run build` to refresh rich-card metadata and validate the site, then run `bun run check` and fix anything that fails.
+- Use `@/` imports for project source, preserving the relative imports required by the metadata scripts that run directly in Node.
+- Run `bun run build` to refresh rich-card metadata and validate the site, then run `bun run check` and fix anything that fails. The check runs Vite+, tsrs, and the full Outtrue preset against scripts and Astro markup.
 - Refresh the metadata cache after changing URLs. If a site blocks public fetching, keep usable cached data and tell me which preview is incomplete instead of inventing details.
 - GitHub contribution activity and X follower/following counts refresh in the browser when their providers are available; other rich-card details use the build cache. Keep the cached values as fallbacks.
 - The build generates `/og.png` from my profile heading, homepage URL, GitHub avatar, and shared dark theme. Check the generated image and social metadata; the avatar falls back to an initial if it cannot be fetched.
+- The share page offers a swipeable QR carousel for the homepage and a public `/contact.vcf` contact card generated from my profile and links. Explain that the phone, email, bio, and links in the card are public, and verify both QR destinations and the selected-QR image export.
 - Run `bunx vp test` for the preview regression tests.
 - Confirm the home page, `/share/`, Theme Lab when enabled, and the copy buttons work locally.
 
