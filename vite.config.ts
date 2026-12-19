@@ -1,7 +1,6 @@
 import outtrue from "outtrue/configs/all.json" with { type: "json" };
 import ultracite from "ultracite/oxfmt";
 import antiSlop from "ultracite/oxlint/anti-slop";
-import astro from "ultracite/oxlint/astro";
 import core from "ultracite/oxlint/core";
 import { defineConfig } from "vite-plus";
 
@@ -25,7 +24,7 @@ export default defineConfig({
     ...ultracite,
   },
   lint: {
-    extends: [core, astro, antiSlop],
+    extends: [core, antiSlop],
     ignorePatterns: [...(core.ignorePatterns ?? []), "dist/**", ".astro/**"],
     jsPlugins: [
       ...(antiSlop.jsPlugins ?? []),
