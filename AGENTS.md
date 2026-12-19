@@ -12,8 +12,7 @@ bun run dev                         # Local development
 bun run prebuild                    # Fetch and cache public link metadata
 bun run build                       # Refresh metadata, then build dist/
 bun run preview                     # Serve the production build
-bun run check                       # Vite+ checks, tsrs, and Outtrue Astro template lint
-bunx tsrs --noEmit                  # Type-check with tsrs
+bun run check                       # Vite+ format/lint/type-check and Outtrue Astro template lint
 bun run astro build                 # Build using the existing metadata cache
 bunx vp test                        # Preview parsing and cache tests
 ```
@@ -233,7 +232,7 @@ Reuse these primitives for new UI instead of re-adding card, button, icon, avata
 - Whenever a project change affects the setup, features, customization, verification, or deployment described in the Build Your Own prompt, update the prompt between the markers in this file as the final documentation step. Keep this guide and the copied prompt aligned with the current project.
 - Keep `src/content/schemas.ts`, the validated registry, and component props in sync when introducing new content options.
 - Give interactive elements descriptive classes, data attributes, or unique IDs. Preserve keyboard access, focus restoration, ARIA state, and reduced-motion behavior.
-- Use Tailwind utilities and shared theme tokens for component styling. Run the full Outtrue preset through Vite+ for scripts and through the Astro parser for markup; `bun run check` runs both and type-checks with tsrs. Project-specific primitive class allowances live in `vite.config.ts`. Keep meaningful safety, QR, and export comments intact.
+- Use Tailwind utilities and shared theme tokens for component styling. Run the full Outtrue preset through Vite+ for scripts and through the Astro parser for markup; `bun run check` runs Vite+ formatting, type-aware linting, type-checking, and Astro template linting. Project-specific primitive class allowances live in `vite.config.ts`. Keep meaningful safety, QR, and export comments intact.
 - Use the `@/` alias from `tsconfig.json` for imports within `src/` and tests. Keep relative imports in the metadata scripts and their dependencies, which execute directly in Node and cannot resolve TypeScript aliases, and for files outside `src/`.
 - For URL or link-list edits, run `bun run build` to refresh previews and validate the site. Review generated cache changes along with the content.
 - For component, schema, or styling edits that do not change URLs, run `bun run astro build` with the existing cache, plus `bun run check`.
@@ -281,7 +280,7 @@ Work step by step. Ask me one short group of questions at a time, wait for my an
 
 - Replace `src/content/personal/profile.json`, then fill all three link lists. Remove template links and the original owner's details.
 - Use `@/` imports for project source, preserving the relative imports required by the metadata scripts that run directly in Node.
-- Run `bun run build` to refresh rich-card metadata and validate the site, then run `bun run check` and fix anything that fails. The check runs Vite+, tsrs, and the full Outtrue preset against scripts and Astro markup.
+- Run `bun run build` to refresh rich-card metadata and validate the site, then run `bun run check` and fix anything that fails. The check runs Vite+ formatting, type-aware linting, type-checking, and the full Outtrue preset against scripts and Astro markup.
 - Refresh the metadata cache after changing URLs. If a site blocks public fetching, keep usable cached data and tell me which preview is incomplete instead of inventing details.
 - GitHub contribution activity and X follower/following counts refresh in the browser when their providers are available; other rich-card details use the build cache. Keep the cached values as fallbacks.
 - The build generates `/og.png` from my profile heading, homepage URL, GitHub avatar, and shared dark theme. Check the generated image and social metadata; the avatar falls back to an initial if it cannot be fetched.
