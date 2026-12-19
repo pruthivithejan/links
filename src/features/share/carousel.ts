@@ -3,6 +3,10 @@ for (const carousel of document.querySelectorAll<HTMLElement>(
 )) {
   const slides = [...carousel.querySelectorAll<HTMLElement>("[data-qr-slide]")];
 
+  const captions = [
+    ...carousel.querySelectorAll<HTMLElement>("[data-qr-caption]"),
+  ];
+
   const buttons = [
     ...carousel.querySelectorAll<HTMLButtonElement>("[data-qr-select]"),
   ];
@@ -24,6 +28,10 @@ for (const carousel of document.querySelectorAll<HTMLElement>(
 
     for (const [position, slide] of slides.entries()) {
       slide.hidden = position !== active;
+    }
+
+    for (const [position, caption] of captions.entries()) {
+      caption.hidden = position !== active;
     }
 
     for (const [position, button] of buttons.entries()) {
