@@ -3,15 +3,13 @@ import Hero from "../components/Hero.astro";
 import ShareQr from "../components/ShareQr.astro";
 import ThemeLab from "../components/ThemeLab.astro";
 import Button from "../components/ui/Button.astro";
-import { linkSections, personal } from "../content/registry";
-import { getShareContacts, shareLinkLabel } from "../features/share/contacts";
+import { personal } from "../content/registry";
+import { shareLinkLabel } from "../features/share/contacts";
 import Layout from "../layouts/Layout.astro";
-import { assetUrl } from "../utils/asset.ts";
 
 const name = personal.profileName || personal.githubUsername;
 const homeUrl = new URL(personal.siteUrl).href;
 const shareUrl = new URL("share/", `${homeUrl.replace(/\/$/u, "")}/`).href;
-const contacts = getShareContacts(linkSections);
 ---
 
 <Layout
@@ -32,28 +30,15 @@ const contacts = getShareContacts(linkSections);
       <Hero githubUsername={personal.githubUsername} profileName={personal.profileName} profileBio={personal.profileBio} compact />
 
       <figure class="share-code">
-        <a class="share-qr-frame" href={shareUrl} aria-label={`Open ${name}'s share page`}>
-          <ShareQr href={shareUrl} name={name} />
+        <a class="share-qr-frame" href={homeUrl} aria-label={`Open ${name}'s homepage`}>
+          <ShareQr href={homeUrl} name={name} />
         </a>
         <figcaption>
           <span class="share-scan-label">Scan to connect</span>
-          <a class="share-home-url" href={shareUrl}>{shareLinkLabel(shareUrl)}</a>
+          <a class="share-home-url" href={homeUrl}>{shareLinkLabel(homeUrl)}</a>
         </figcaption>
       </figure>
 
-      {contacts.length > 0 && (
-        <nav class="share-contacts" aria-label="Contact links">
-          {contacts.map(({ href, icon, label }) => (
-            <a class="share-contact" href={href}>
-              <span class="share-contact-text">
-                <span class="share-contact-label">{label}</span>
-                <span class="share-contact-value">{shareLinkLabel(href)}</span>
-              </span>
-              <img src={assetUrl(`/icons/${icon}.svg`)} alt="" width="18" height="18" class="share-contact-icon" />
-            </a>
-          ))}
-        </nav>
-      )}
       </div>
 
       <div class="share-actions" data-share-actions>
@@ -166,60 +151,10 @@ const contacts = getShareContacts(linkSections);
     opacity: 0.7;
   }
 
-  .share-contacts {
-    width: 100%;
-    overflow: hidden;
-    margin-top: 1.5rem;
-    border-radius: var(--radius-card);
-    background: var(--card-bg);
-    box-shadow: var(--shadow-card);
-  }
-
-  .share-contact {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 3.5rem;
-    padding: 0.75rem 1rem;
-    color: var(--text-strong);
-    text-decoration: none;
-  }
-
-  .share-contact + .share-contact {
-    border-block-start: 1px solid var(--card-border);
-  }
-
-  .share-contact-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
-  }
-
-  .share-contact-label {
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-
-  .share-contact-value {
-    font-size: 0.875rem;
-    overflow-wrap: anywhere;
-  }
-
-  .share-contact-icon {
-    flex: none;
-    filter: var(--icon-filter);
-    opacity: 0.6;
-  }
-
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 4px;
   }
 
-  .share-contact:focus-visible {
-    outline-offset: -3px;
-  }
 </style>
