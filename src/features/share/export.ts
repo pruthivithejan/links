@@ -187,7 +187,7 @@ export const captureShareCard = async (card: HTMLElement): Promise<Blob> => {
   const clone = card.cloneNode(true);
 
   if (!(clone instanceof HTMLElement)) {
-    throw new Error("Could not prepare the share card.");
+    throw new TypeError("Could not prepare the share card.");
   }
 
   const sourceElements = [card, ...card.querySelectorAll("*")];
