@@ -1,5 +1,10 @@
 import { buildThemeTokens, THEME_TOKEN_KEYS } from "@/features/theme/colors";
-import { parseStoredTheme, themeStateSchema } from "@/features/theme/model";
+import {
+  isQrColor,
+  isQrCorners,
+  isQrStyle,
+  parseStoredTheme,
+} from "@/features/theme/model";
 import type { StoredTheme, ThemeState } from "@/features/theme/model";
 import {
   DEFAULT_AVATAR_ID,
@@ -491,30 +496,22 @@ for (const preset of avatarPresets) {
 }
 
 qrStyleSelect?.addEventListener("change", () => {
-  const result = themeStateSchema.shape.qrStyle.safeParse(qrStyleSelect.value);
-
-  if (result.success) {
-    state.qrStyle = result.data;
+  if (isQrStyle(qrStyleSelect.value)) {
+    state.qrStyle = qrStyleSelect.value;
     update();
   }
 });
 
 qrCornersSelect?.addEventListener("change", () => {
-  const result = themeStateSchema.shape.qrCorners.safeParse(
-    qrCornersSelect.value
-  );
-
-  if (result.success) {
-    state.qrCorners = result.data;
+  if (isQrCorners(qrCornersSelect.value)) {
+    state.qrCorners = qrCornersSelect.value;
     update();
   }
 });
 
 qrColorSelect?.addEventListener("change", () => {
-  const result = themeStateSchema.shape.qrColor.safeParse(qrColorSelect.value);
-
-  if (result.success) {
-    state.qrColor = result.data;
+  if (isQrColor(qrColorSelect.value)) {
+    state.qrColor = qrColorSelect.value;
     update();
   }
 });

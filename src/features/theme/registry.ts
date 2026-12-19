@@ -247,6 +247,12 @@ export type ThemeAvatarId = (typeof THEME_AVATARS)[number]["id"];
 
 export type ThemeMode = (typeof THEME_MODES)[number]["id"];
 
+export type ThemeQrStyle = (typeof THEME_QR_STYLES)[number]["id"];
+
+export type ThemeQrCorners = (typeof THEME_QR_CORNERS)[number]["id"];
+
+export type ThemeQrColor = (typeof THEME_QR_COLORS)[number]["id"];
+
 export const GOOGLE_FONTS_HREF = `https://fonts.googleapis.com/css2?${THEME_FONTS.flatMap(
   (font) => ("googleFamily" in font ? [`family=${font.googleFamily}`] : [])
 ).join("&")}&display=swap`;
