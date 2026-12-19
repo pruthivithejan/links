@@ -134,8 +134,7 @@ const state: ThemeState = {
 
 const paletteAccent = () =>
   THEME_PALETTES.find((palette) => palette.id === state.palette)?.accent ??
-  defaultPalette?.accent ??
-  "#2d2d2d";
+  defaultPalette.accent;
 
 let lastFocus: HTMLElement | null = null;
 

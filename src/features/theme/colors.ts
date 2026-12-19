@@ -1,4 +1,9 @@
+import { DEFAULT_PALETTE_ID, THEME_PALETTES } from "./registry";
 import type { ThemeMode } from "./registry";
+
+const defaultAccent =
+  THEME_PALETTES.find((palette) => palette.id === DEFAULT_PALETTE_ID)?.accent ??
+  THEME_PALETTES[0].accent;
 
 export const normalizeHex = (value: string | undefined): string | null => {
   if (!value) {
@@ -22,7 +27,7 @@ export const normalizeHex = (value: string | undefined): string | null => {
 type RGB = [number, number, number];
 
 const parseHex = (hex: string): RGB => {
-  const normalized = normalizeHex(hex) ?? "#2d2d2d";
+  const normalized = normalizeHex(hex) ?? defaultAccent;
 
   return [
     Number.parseInt(normalized.slice(1, 3), 16),
@@ -129,5 +134,5 @@ export const buildThemeTokens = (accent: string, mode: ThemeMode) => {
 };
 
 export const THEME_TOKEN_KEYS = Object.keys(
-  buildThemeTokens("#2d2d2d", "light")
+  buildThemeTokens(defaultAccent, "light")
 );

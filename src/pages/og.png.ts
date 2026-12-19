@@ -5,6 +5,11 @@ import satori from "satori";
 import sharp from "sharp";
 
 import { personal } from "../content/registry.ts";
+import {
+  SOCIAL_FONT_FAMILY,
+  SOCIAL_FONT_FILE,
+} from "../features/theme/registry.ts";
+import { SOCIAL_THEME } from "../features/theme/static.ts";
 
 const width = 1200;
 const height = 630;
@@ -46,7 +51,7 @@ const avatar = async () => {
 
 export const GET = async () => {
   const [font, avatarImage] = await Promise.all([
-    readFile(path.join(process.cwd(), "src/assets/fonts/Switzer-Variable.ttf")),
+    readFile(path.join(process.cwd(), "src/assets/fonts", SOCIAL_FONT_FILE)),
     avatar(),
   ]);
 
@@ -55,8 +60,6 @@ export const GET = async () => {
   const displayUrl = personal.siteUrl
     .replace(/^https?:\/\//u, "")
     .replace(/\/$/u, "");
-
-  const background = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#121212"/><g stroke="rgba(255,255,255,0.10)" stroke-width="1" stroke-dasharray="4 5"><path d="M111.5 0V630M1088.5 0V630M0 55.5H1200M0 573.5H1200"/></g></svg>`;
 
   const portrait = avatarImage
     ? element("img", {
@@ -82,8 +85,8 @@ export const GET = async () => {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: "50%",
-          backgroundColor: "#292929",
-          color: "#fff",
+          backgroundColor: SOCIAL_THEME.surface,
+          color: SOCIAL_THEME.foreground,
           fontSize: 36,
         },
         displayName.slice(0, 1).toUpperCase()
@@ -95,7 +98,8 @@ export const GET = async () => {
       height: "100%",
       display: "flex",
       position: "relative",
-      fontFamily: "Switzer",
+      fontFamily: SOCIAL_FONT_FAMILY,
+      backgroundColor: SOCIAL_THEME.background,
     },
     [
       portrait,
@@ -105,7 +109,7 @@ export const GET = async () => {
           left,
           bottom: 105,
           display: "flex",
-          color: "#fff",
+          color: SOCIAL_THEME.foreground,
           fontSize: 56,
           fontWeight: 600,
           lineHeight: 1.15,
@@ -119,7 +123,7 @@ export const GET = async () => {
           left,
           bottom: 63,
           display: "flex",
-          color: "#aaa",
+          color: SOCIAL_THEME.muted,
           fontSize: 25,
           maxWidth: 960,
         },
@@ -131,13 +135,12 @@ export const GET = async () => {
   const overlay = await satori(markup, {
     width,
     height,
-    fonts: [{ name: "Switzer", data: font, weight: 600, style: "normal" }],
+    fonts: [
+      { name: SOCIAL_FONT_FAMILY, data: font, weight: 600, style: "normal" },
+    ],
   });
 
-  const png = await sharp(Buffer.from(background))
-    .composite([{ input: Buffer.from(overlay) }])
-    .png()
-    .toBuffer();
+  const png = await sharp(Buffer.from(overlay)).png().toBuffer();
 
   return new Response(png, { headers: { "Content-Type": "image/png" } });
 };

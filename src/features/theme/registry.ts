@@ -1,5 +1,7 @@
 export const THEME_STORAGE_KEY = "links:theme-lab:v1";
 export const THEME_BOOT_STATE_ATTRIBUTE = "themeState";
+export const SOCIAL_FONT_FILE = "Switzer-Variable.woff2";
+export const SOCIAL_FONT_FAMILY = "Switzer-Regular";
 
 export const THEME_PALETTES = [
   { accent: "#2d2d2d", id: "mono", name: "Mono" },

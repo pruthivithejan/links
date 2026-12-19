@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Switzer-Regular";
-  src: url("../assets/fonts/Switzer-Variable.ttf") format("truetype");
+  src: url("../assets/fonts/Switzer-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
   font-style: normal;
@@ -19,6 +19,18 @@
 @layer base {
   :root {
     --page-inline-padding: 1rem;
+    --brand-facebook-gradient: linear-gradient(135deg, #1877f2, #0c4082);
+    --brand-instagram-gradient: conic-gradient(
+      from 180deg,
+      #feda75,
+      #fa7e1e,
+      #d62976,
+      #962fbf,
+      #4f5bd5,
+      #feda75
+    );
+    --brand-linkedin-gradient: linear-gradient(135deg, #0a66c2, #004182);
+    --brand-contrast: #ffffff;
 
     --bg-page: #fdfdfd;
     --card-bg: #ffffff;
