@@ -47,7 +47,10 @@ export const createVCard = (
   profile: PersonalProfile,
   sections: ContactSections
 ) => {
-  const name = profile.profileName || profile.githubUsername;
+  const name =
+    profile.profileName !== undefined && profile.profileName !== ""
+      ? profile.profileName
+      : profile.githubUsername;
 
   const hrefs = [
     profile.siteUrl,
@@ -60,8 +63,10 @@ export const createVCard = (
   const emails = new Set<string>();
   const phones = new Set<string>();
 
-  if (profile.phone?.trim()) {
-    phones.add(profile.phone.trim());
+  const trimmedPhone = profile.phone?.trim();
+
+  if (trimmedPhone !== undefined && trimmedPhone !== "") {
+    phones.add(trimmedPhone);
   }
 
   for (const href of hrefs) {
@@ -89,7 +94,9 @@ export const createVCard = (
     "VERSION:3.0",
     "N:;;;;",
     `FN:${textValue(name)}`,
-    ...(profile.profileBio ? [`NOTE:${textValue(profile.profileBio)}`] : []),
+    ...(profile.profileBio !== undefined && profile.profileBio !== ""
+      ? [`NOTE:${textValue(profile.profileBio)}`]
+      : []),
     ...[...emails].map((email) => `EMAIL:${textValue(email)}`),
     ...[...phones].map((phone) => `TEL:${textValue(phone)}`),
     ...[...urls].map((url) => `URL:${url}`),

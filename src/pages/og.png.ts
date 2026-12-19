@@ -37,7 +37,7 @@ const element = (
 const div = (style: CSSProperties, children: string | SocialElement[]) =>
   element("div", { style, children });
 
-const avatar = async () => {
+const avatar = async (): Promise<string | undefined> => {
   try {
     const response = await fetch(
       `https://avatars.githubusercontent.com/${encodeURIComponent(personal.githubUsername)}`,
@@ -45,7 +45,7 @@ const avatar = async () => {
     );
 
     if (!response.ok) {
-      return;
+      return undefined;
     }
 
     const size = avatarSize * 2;
@@ -63,7 +63,7 @@ const avatar = async () => {
 
     return `data:image/png;base64,${png.toString("base64")}`;
   } catch {
-    // A build can still generate an image when the avatar is unavailable.
+    return undefined;
   }
 };
 
@@ -73,42 +73,46 @@ export const GET = async () => {
     avatar(),
   ]);
 
-  const displayName = personal.profileName || personal.githubUsername;
+  const displayName =
+    personal.profileName !== undefined && personal.profileName !== ""
+      ? personal.profileName
+      : personal.githubUsername;
 
   const displayUrl = personal.siteUrl
     .replace(/^https?:\/\//u, "")
     .replace(/\/$/u, "");
 
-  const portrait = avatarImage
-    ? element("img", {
-        src: avatarImage,
-        width: avatarSize,
-        height: avatarSize,
-        style: {
-          position: "absolute",
-          left,
-          top,
+  const portrait =
+    avatarImage !== undefined && avatarImage !== ""
+      ? element("img", {
+          src: avatarImage,
           width: avatarSize,
           height: avatarSize,
-        },
-      })
-    : div(
-        {
-          position: "absolute",
-          left,
-          top,
-          width: avatarSize,
-          height: avatarSize,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: "50%",
-          backgroundColor: SOCIAL_THEME.surface,
-          color: SOCIAL_THEME.foreground,
-          fontSize: 36,
-        },
-        displayName.slice(0, 1).toUpperCase()
-      );
+          style: {
+            position: "absolute",
+            left,
+            top,
+            width: avatarSize,
+            height: avatarSize,
+          },
+        })
+      : div(
+          {
+            position: "absolute",
+            left,
+            top,
+            width: avatarSize,
+            height: avatarSize,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: "50%",
+            backgroundColor: SOCIAL_THEME.surface,
+            color: SOCIAL_THEME.foreground,
+            fontSize: 36,
+          },
+          displayName.slice(0, 1).toUpperCase()
+        );
 
   const markup = div(
     {

@@ -6,7 +6,7 @@ const defaultAccent =
   THEME_PALETTES[0].accent;
 
 export const normalizeHex = (value: string | undefined): string | null => {
-  if (!value) {
+  if (value === undefined || value === "") {
     return null;
   }
 

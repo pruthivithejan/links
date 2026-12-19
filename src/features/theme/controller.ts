@@ -338,12 +338,12 @@ const shuffle = () => {
   };
 
   const palette =
-    paletteChoices[Math.floor(Math.random() * paletteChoices.length)] ??
-    palettes[Math.floor(Math.random() * palettes.length)];
+    paletteChoices.at(Math.floor(Math.random() * paletteChoices.length)) ??
+    palettes.at(Math.floor(Math.random() * palettes.length));
 
   const avatar =
-    avatarChoices[Math.floor(Math.random() * avatarChoices.length)] ??
-    avatarPresets[Math.floor(Math.random() * avatarPresets.length)];
+    avatarChoices.at(Math.floor(Math.random() * avatarChoices.length)) ??
+    avatarPresets.at(Math.floor(Math.random() * avatarPresets.length));
 
   const mode = modes[Math.floor(Math.random() * modes.length)] ?? "dark";
 
@@ -443,7 +443,9 @@ const openPanel = () => {
   trigger.setAttribute("aria-label", "Close theme lab");
   trigger.tabIndex = -1;
 
-  window.requestAnimationFrame(() => panel.focus({ preventScroll: true }));
+  window.requestAnimationFrame(() => {
+    panel.focus({ preventScroll: true });
+  });
 };
 
 const closePanel = (restoreFocus = true) => {
@@ -476,7 +478,9 @@ for (const button of modeButtons) {
 }
 
 for (const palette of palettes) {
-  palette.button.addEventListener("click", () => setPalette(palette.id));
+  palette.button.addEventListener("click", () => {
+    setPalette(palette.id);
+  });
 }
 
 if (bodyFontSelect) {
@@ -492,7 +496,9 @@ if (headingFontSelect) {
 }
 
 for (const preset of avatarPresets) {
-  preset.button.addEventListener("click", () => setAvatarPreset(preset.id));
+  preset.button.addEventListener("click", () => {
+    setAvatarPreset(preset.id);
+  });
 }
 
 qrStyleSelect?.addEventListener("change", () => {
@@ -538,7 +544,9 @@ trigger?.addEventListener("click", () => {
   }
 });
 
-closeButton?.addEventListener("click", () => closePanel());
+closeButton?.addEventListener("click", () => {
+  closePanel();
+});
 
 document.addEventListener("pointerdown", (event) => {
   if (!morph || morph.dataset.open !== "true") {
@@ -556,7 +564,8 @@ document.addEventListener("keydown", (event) => {
   const target = event.target instanceof HTMLElement ? event.target : null;
 
   const isTyping =
-    target?.isContentEditable || target?.matches("input, textarea, select");
+    (target?.isContentEditable ?? false) ||
+    (target?.matches("input, textarea, select") ?? false);
 
   if (event.key === "Escape" && morph?.dataset.open === "true") {
     event.preventDefault();

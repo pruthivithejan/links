@@ -16,10 +16,40 @@ if (!lint?.rules) {
   throw new Error("Vite+ lint rules are not configured.");
 }
 
-// SAFETY: Outtrue's shared rule settings use ESLint-compatible severities and options.
-const rules = Object.fromEntries(
-  Object.entries(lint.rules).filter(([name]) => name.startsWith("outtrue/"))
-) as Linter.RulesRecord;
+type LintRuleValue = NonNullable<typeof lint.rules>[string];
+
+const isEslintSeverity = (value: LintRuleValue): value is Linter.RuleSeverity =>
+  value === "off" ||
+  value === "warn" ||
+  value === "error" ||
+  value === 0 ||
+  value === 1 ||
+  value === 2;
+
+const toEslintRuleEntry = (
+  name: string,
+  value: LintRuleValue
+): Linter.RuleEntry => {
+  if (isEslintSeverity(value)) {
+    return value;
+  }
+
+  if (Array.isArray(value) && value.length > 0) {
+    const [severity, ...options] = value;
+
+    if (isEslintSeverity(severity)) {
+      return [severity, ...options];
+    }
+  }
+
+  throw new Error(`Unsupported ESLint rule configuration for ${name}.`);
+};
+
+const rules: Linter.RulesRecord = Object.fromEntries(
+  Object.entries(lint.rules)
+    .filter(([name]) => name.startsWith("outtrue/"))
+    .map(([name, value]) => [name, toEslintRuleEntry(name, value)])
+);
 
 const eslint = new ESLint({
   fix,

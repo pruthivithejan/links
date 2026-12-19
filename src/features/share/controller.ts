@@ -42,6 +42,7 @@ const legacyCopy = (text: string) => {
     document.body.append(textarea);
     textarea.select();
 
+    // oxlint-disable-next-line typescript/no-deprecated -- Legacy clipboard fallback when navigator.clipboard is unavailable.
     return document.execCommand("copy");
   } finally {
     textarea.remove();
@@ -66,10 +67,14 @@ const copyLink = async (text: string) => {
   }
 };
 
-copyButton?.addEventListener("click", async () => {
+const handleCopyClick = async () => {
+  if (!copyButton) {
+    return;
+  }
+
   const href = copyButton.dataset.shareUrl;
 
-  if (!href) {
+  if (href === undefined || href === "") {
     return;
   }
 
@@ -79,9 +84,17 @@ copyButton?.addEventListener("click", async () => {
     copied ? "Copied" : "Try copying again",
     "Copy link"
   );
+};
+
+copyButton?.addEventListener("click", () => {
+  void handleCopyClick();
 });
 
-downloadButton?.addEventListener("click", async () => {
+const handleDownloadClick = async () => {
+  if (!downloadButton) {
+    return;
+  }
+
   const card = document.querySelector<HTMLElement>("[data-share-card]");
 
   const label = downloadButton.querySelector<HTMLElement>(
@@ -107,7 +120,9 @@ downloadButton?.addEventListener("click", async () => {
     link.click();
     link.remove();
     // Allow mobile browsers time to finish opening the image download.
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+    window.setTimeout(() => {
+      URL.revokeObjectURL(objectUrl);
+    }, 60_000);
     buttonFeedback(downloadButton, "Saved", "Save card");
   } catch {
     buttonFeedback(downloadButton, "Try saving again", "Save card");
@@ -115,6 +130,10 @@ downloadButton?.addEventListener("click", async () => {
     downloadButton.disabled = false;
     downloadButton.removeAttribute("aria-busy");
   }
+};
+
+downloadButton?.addEventListener("click", () => {
+  void handleDownloadClick();
 });
 
 const actions = document.querySelector<HTMLElement>("[data-share-actions]");

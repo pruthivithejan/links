@@ -5,20 +5,40 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 
-export const parseActivity = (value: unknown, today: string) => {
+export interface ContributionDay {
+  count: number;
+  date: string;
+  level: number;
+}
+
+export interface LiveActivity {
+  days: ContributionDay[];
+  total: number;
+  year: string;
+}
+
+export interface LiveXCounts {
+  followers: number | undefined;
+  following: number | undefined;
+}
+
+export const parseActivity = (
+  value: unknown,
+  today: string
+): LiveActivity | undefined => {
   if (
     !isRecord(value) ||
     !Array.isArray(value.contributions) ||
     !isRecord(value.total)
   ) {
-    return;
+    return undefined;
   }
 
   const year = today.slice(0, 4);
   const total = value.total[year];
 
   if (!isCount(total)) {
-    return;
+    return undefined;
   }
 
   const days = value.contributions.filter(
@@ -34,7 +54,7 @@ export const parseActivity = (value: unknown, today: string) => {
   );
 
   if (!days.length) {
-    return;
+    return undefined;
   }
 
   return {
@@ -44,9 +64,9 @@ export const parseActivity = (value: unknown, today: string) => {
   };
 };
 
-export const parseXCounts = (value: unknown) => {
+export const parseXCounts = (value: unknown): LiveXCounts | undefined => {
   if (!isRecord(value) || !isRecord(value.user)) {
-    return;
+    return undefined;
   }
 
   return {

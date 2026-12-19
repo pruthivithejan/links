@@ -11,7 +11,7 @@ const darkToken = (name: string) => {
     ?.slice(name.length + 1)
     .trim();
 
-  if (!value) {
+  if (value === undefined || value === "") {
     throw new Error(`Missing dark theme token: ${name}`);
   }
 

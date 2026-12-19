@@ -44,7 +44,9 @@ for (const carousel of document.querySelectorAll<HTMLElement>(
   };
 
   for (const [index, button] of buttons.entries()) {
-    button.addEventListener("click", () => show(index));
+    button.addEventListener("click", () => {
+      show(index);
+    });
     button.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
         return;
@@ -77,7 +79,7 @@ for (const carousel of document.querySelectorAll<HTMLElement>(
   carousel.addEventListener(
     "touchend",
     (event) => {
-      const [touch] = event.changedTouches;
+      const touch = event.changedTouches.item(0);
 
       if (!(tracking && touch)) {
         return;

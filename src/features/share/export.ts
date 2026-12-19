@@ -18,11 +18,11 @@ const readDataUrl = async (blob: Blob) => {
   return `data:${blob.type || "font/woff2"};base64,${btoa(binary)}`;
 };
 
-const fetchDataUrl = (url: string) => {
+const fetchDataUrl = async (url: string) => {
   const cached = fontUrlCache.get(url);
 
   if (cached) {
-    return cached;
+    return await cached;
   }
 
   const request = (async () => {
@@ -32,12 +32,12 @@ const fetchDataUrl = (url: string) => {
       throw new Error(`Could not load font: ${url}`);
     }
 
-    return readDataUrl(await response.blob());
+    return await readDataUrl(await response.blob());
   })();
 
   fontUrlCache.set(url, request);
 
-  return request;
+  return await request;
 };
 
 const inlineFontUrls = async (cssText: string, baseUrl: string) => {
@@ -48,7 +48,7 @@ const inlineFontUrls = async (cssText: string, baseUrl: string) => {
     matches.map(async (match) => {
       const path = match.groups?.url;
 
-      if (!path || path.startsWith("data:")) {
+      if (path === undefined || path === "" || path.startsWith("data:")) {
         return;
       }
 
@@ -115,9 +115,9 @@ const collectLocalFontFaces = (families: Set<string>) => {
   return faces;
 };
 
-const loadGoogleFontCss = () => {
+const loadGoogleFontCss = async () => {
   if (googleFontCss) {
-    return googleFontCss;
+    return await googleFontCss;
   }
 
   googleFontCss = (async () => {
@@ -130,7 +130,7 @@ const loadGoogleFontCss = () => {
     }
   })();
 
-  return googleFontCss;
+  return await googleFontCss;
 };
 
 const collectGoogleFontFaces = async (families: Set<string>) => {
@@ -139,7 +139,7 @@ const collectGoogleFontFaces = async (families: Set<string>) => {
   return [...css.matchAll(FONT_FACE_BLOCK)].flatMap((match) => {
     const family = FONT_FAMILY.exec(match[0])?.groups?.family?.trim();
 
-    return family && families.has(family)
+    return family !== undefined && family !== "" && families.has(family)
       ? [
           {
             baseUrl: "https://fonts.googleapis.com/",
@@ -159,7 +159,9 @@ const buildFontEmbedCss = async (node: HTMLElement) => {
   ];
 
   const css = await Promise.all(
-    faces.map(({ baseUrl, cssText }) => inlineFontUrls(cssText, baseUrl))
+    faces.map(
+      async ({ baseUrl, cssText }) => await inlineFontUrls(cssText, baseUrl)
+    )
   );
 
   return css.join("\n");
@@ -169,10 +171,14 @@ export const captureShareCard = async (card: HTMLElement): Promise<Blob> => {
   const { toBlob } = await import("html-to-image");
   await document.fonts.ready;
   await Promise.allSettled(
-    [...card.querySelectorAll("img")].map((image) => image.decode())
+    [...card.querySelectorAll("img")].map(async (image) => {
+      await image.decode();
+    })
   );
   await Promise.allSettled(
-    card.getAnimations({ subtree: true }).map((animation) => animation.finished)
+    card
+      .getAnimations({ subtree: true })
+      .map(async (animation) => await animation.finished)
   );
 
   const padding = 32;

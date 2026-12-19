@@ -277,10 +277,9 @@ export const themeFontVariables = (id: ThemeFontId) => {
   };
 };
 
-// SAFETY: THEME_FONTS has unique IDs, and each key maps to its registered font variables.
 export const THEME_FONT_VARIABLES = Object.fromEntries(
   THEME_FONTS.map((font) => [font.id, themeFontVariables(font.id)])
-) as Record<ThemeFontId, ReturnType<typeof themeFontVariables>>;
+);
 
 export const themeAvatarVariables = (id: ThemeAvatarId) => {
   const avatar = THEME_AVATARS.find((preset) => preset.id === id);

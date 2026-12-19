@@ -93,7 +93,7 @@ const refresh = () => {
   )) {
     const { username } = card.dataset;
 
-    if (!username) {
+    if (username === undefined || username === "") {
       continue;
     }
 

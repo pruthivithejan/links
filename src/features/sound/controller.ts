@@ -40,7 +40,7 @@ if (toggle && settings) {
     }
 
     if (enabled) {
-      unlock();
+      void unlock();
       play("select", { emphasis: "subtle" });
     }
   });

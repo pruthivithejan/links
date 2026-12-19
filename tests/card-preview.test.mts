@@ -78,10 +78,10 @@ test("keeps fetched cache on errors, prunes removed links, and fetches duplicate
   const result = await updatePreviews(
     [{ href }, { href }, { href: "mailto:me@example.com" }],
     cache,
-    (url) => {
+    async (url) => {
       calls.push(url);
 
-      return Promise.reject(new Error("offline"));
+      return await Promise.reject(new Error("offline"));
     }
   );
 
@@ -95,7 +95,7 @@ test("a successful refresh removes stale details and ignores manual metadata", a
   const result = await updatePreviews(
     [{ href }],
     { [href]: { connections: "500+" } },
-    () => Promise.resolve({ name: "New Name" })
+    async () => await Promise.resolve({ name: "New Name" })
   );
 
   const resolved = resolveCard(

@@ -50,7 +50,7 @@ export const getUsername = (kind: CardKind, parts: string[]) => {
   }
 
   if (kind === "linkedin") {
-    return (parts[0] === "in" ? parts[1] : parts.at(-1)) || "";
+    return (parts[0] === "in" ? parts[1] : parts.at(-1)) ?? "";
   }
 
   return (parts[0] || "").replace(/^@/u, "");
@@ -64,7 +64,7 @@ export const resolveCard = (
   const { host, parts } = parseLink(card.href);
   const kind = getKind(host, parts);
   const username = getUsername(kind, parts);
-  const preview = previews[card.href] || {};
+  const preview = Object.hasOwn(previews, card.href) ? previews[card.href] : {};
 
   return {
     card: {
@@ -72,12 +72,16 @@ export const resolveCard = (
       description: preview.description,
       meta: {
         ...preview,
-        avatar: preview.avatar || fallbackAvatar,
+        avatar: preview.avatar ?? fallbackAvatar,
         fallbackAvatar,
       },
     },
     kind,
-    name: preview.name || username || card.title,
+    name:
+      (preview.name !== undefined && preview.name !== ""
+        ? preview.name
+        : undefined) ??
+      (username || card.title),
     username,
   };
 };

@@ -26,6 +26,10 @@ export default defineConfig({
   lint: {
     extends: [core, antiSlop],
     ignorePatterns: [...(core.ignorePatterns ?? []), "dist/**", ".astro/**"],
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
     jsPlugins: [
       ...(antiSlop.jsPlugins ?? []),
       ...outtrue.jsPlugins,

@@ -13,7 +13,7 @@ const imageSchema = z.union([
   z.string().transform((url) => ({ url })),
   z
     .object({ contentUrl: optionalText, url: optionalText })
-    .transform((image) => ({ url: image.url || image.contentUrl })),
+    .transform((image) => ({ url: image.url ?? image.contentUrl })),
 ]);
 
 const statisticSchema = z.object({
@@ -98,22 +98,25 @@ const contributionsSchema = z.object({
 
 /* oxlint-enable promise/prefer-await-to-then, unicorn/no-useless-undefined */
 
-export const remoteUrl = (value?: string, base?: string) => {
-  if (!value?.trim()) {
-    return;
+export const remoteUrl = (
+  value?: string,
+  base?: string
+): string | undefined => {
+  const trimmed = value?.trim();
+
+  if (trimmed === undefined || trimmed === "") {
+    return undefined;
   }
 
   let url: URL;
 
   try {
-    url = new URL(value, base);
+    url = new URL(trimmed, base);
   } catch {
-    return;
+    return undefined;
   }
 
-  if (["http:", "https:"].includes(url.protocol)) {
-    return url.href;
-  }
+  return ["http:", "https:"].includes(url.protocol) ? url.href : undefined;
 };
 
 const imageUrl = (
@@ -130,10 +133,13 @@ const applyPerson = (
   person: z.infer<typeof personSchema>,
   url: string
 ) => {
-  preview.name = person.name || preview.name;
-  preview.headline = person.description || person.jobTitle || preview.headline;
-  preview.avatar = imageUrl(person.image, url) || preview.avatar;
-  preview.location = person.address || undefined;
+  preview.name = person.name ?? preview.name;
+  preview.headline = person.description ?? person.jobTitle ?? preview.headline;
+  preview.avatar = imageUrl(person.image, url) ?? preview.avatar;
+  preview.location =
+    person.address !== undefined && person.address !== ""
+      ? person.address
+      : undefined;
 
   for (const statistic of [person.interactionStatistic].flat()) {
     if (!statistic) {
@@ -163,15 +169,15 @@ const applyStructuredData = (
 
       const people = roots.flatMap((entry) => [
         entry,
-        ...(entry["@graph"] || []),
+        ...(entry["@graph"] ?? []),
         entry.mainEntity,
       ]);
 
       const person = people.find(
         (entry) =>
-          entry &&
-          entry["@type"]?.includes("Person") &&
-          (!entry.url ||
+          entry !== undefined &&
+          (entry["@type"]?.includes("Person") ?? false) &&
+          (entry.url === undefined ||
             remoteUrl(entry.url, url)?.replace(/\/$/u, "") ===
               url.replace(/\/$/u, ""))
       );
@@ -203,11 +209,11 @@ export const parsePreview = (html: string, url: string): CardPreview | null => {
   const kind = getKind(host, parts);
 
   const title =
-    meta(["og:title", "twitter:title"]) ||
+    meta(["og:title", "twitter:title"]) ??
     optionalText.parse($("title").first().text());
 
   if (
-    title &&
+    title !== undefined &&
     /^(?:log[ -]?in|sign[ -]?in|sign[ -]?up|join linkedin|linkedin login|facebook|instagram|x|just a moment|access denied)(?:\b|$)/iu.test(
       title
     )
@@ -234,14 +240,15 @@ export const parsePreview = (html: string, url: string): CardPreview | null => {
   const preview: CardPreview = { description, image, title };
 
   if (kind !== "website") {
+    const cleanedTitle = title
+      ?.replace(/\s*\(@[^)]+\).*$/u, "")
+      .replace(/\s*[-|·]\s*(?:LinkedIn|Facebook|Instagram|X|Twitter).*$/iu, "")
+      .trim();
+
     preview.name =
-      title
-        ?.replace(/\s*\(@[^)]+\).*$/u, "")
-        .replace(
-          /\s*[-|·]\s*(?:LinkedIn|Facebook|Instagram|X|Twitter).*$/iu,
-          ""
-        )
-        .trim() || undefined;
+      cleanedTitle !== undefined && cleanedTitle !== ""
+        ? cleanedTitle
+        : undefined;
     preview.headline = description;
     preview.avatar = image;
   }
@@ -347,7 +354,7 @@ export const fetchPreview = async (
       following: profile.following,
       headline: profile.bio,
       location: profile.location,
-      name: profile.name || profile.login,
+      name: profile.name ?? profile.login,
     };
   }
 
@@ -371,11 +378,11 @@ export const fetchPreview = async (
         posts: user.tweets,
       };
     } catch {
-      return parsePublicPage(url);
+      return await parsePublicPage(url);
     }
   }
 
-  return parsePublicPage(url);
+  return await parsePublicPage(url);
 };
 
 export const updatePreviews = async (
@@ -388,16 +395,18 @@ export const updatePreviews = async (
   for (const href of new Set(links.map((link) => link.href))) {
     const url = remoteUrl(href);
 
-    if (!url) {
+    if (url === undefined) {
       continue;
     }
 
+    const cached = Object.hasOwn(previous, href) ? previous[href] : undefined;
+
     try {
       // oxlint-disable-next-line no-await-in-loop -- Fetch sequentially to avoid bursts to the same host.
-      const preview = await fetcher(url, previous[href]);
-      const retained = preview || previous[href];
+      const preview = await fetcher(url, cached);
+      const retained = preview ?? cached;
 
-      if (retained) {
+      if (retained !== undefined) {
         result[href] = retained;
       }
 
@@ -407,10 +416,8 @@ export const updatePreviews = async (
         );
       }
     } catch (error) {
-      const retained: CardPreview | undefined = previous[href];
-
-      if (retained) {
-        result[href] = retained;
+      if (cached !== undefined) {
+        result[href] = cached;
       }
 
       console.warn(
