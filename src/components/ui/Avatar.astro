@@ -1,7 +1,7 @@
 ---
-import { cn } from "../../utils/cn.ts";
-import PreviewImage from "./PreviewImage.astro";
-import { getInitials } from "./initials.ts";
+import { cn } from "@/utils/cn.ts";
+import PreviewImage from "@/components/ui/PreviewImage.astro";
+import { getInitials } from "@/components/ui/initials.ts";
 
 type AvatarCorners = "circle" | "rounded" | "square";
 
@@ -68,7 +68,7 @@ const classes = cn(
         src={src}
         avatar
         fallbackAvatar={fallbackAvatar}
-        classes={cn("relative h-full w-full object-cover", imageClass)}
+        classes={cn("relative size-full object-cover", imageClass)}
       />
     )
   }

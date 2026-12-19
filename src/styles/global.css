@@ -19,6 +19,12 @@
 @layer base {
   :root {
     --page-inline-padding: 1rem;
+    --qr-paper: #ffffff;
+    --qr-ink: #111111;
+    --font-size-hero: 2.5rem;
+    --font-size-card-meta: 0.6875rem;
+    --font-size-qr-label: 0.8125rem;
+    --font-size-qr-link: 0.9375rem;
     --brand-facebook-gradient: linear-gradient(135deg, #1877f2, #0c4082);
     --brand-instagram-gradient: conic-gradient(
       from 180deg,

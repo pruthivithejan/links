@@ -1,5 +1,5 @@
 ---
-import CopyButton from "../ui/CopyButton.astro";
+import CopyButton from "@/components/ui/CopyButton.astro";
 
 interface Props {
   href: string;
@@ -15,7 +15,7 @@ const { href } = Astro.props;
   copiedStatus="Link copied."
   errorStatus="Could not copy link."
   position="absolute"
-  class="copy-link right-4 top-4 z-10 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
+  class="copy-link inset-e-4 top-4 z-10 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
 />
 
 <style>

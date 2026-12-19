@@ -1,4 +1,4 @@
-import type { LinkCard, QuickLink, SmallLink } from "../../content/schemas";
+import type { LinkCard, QuickLink, SmallLink } from "@/content/schemas";
 
 type ShareLink = Pick<QuickLink, "href" | "icon" | "label">;
 

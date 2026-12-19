@@ -9,8 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "vp check",
-    "fix": "vp check --fix",
+    "check": "vp check && tsrs --noEmit && node scripts/lint-astro.mts",
+    "fix": "vp check --fix && node scripts/lint-astro.mts --fix && tsrs --noEmit",
     "prepare": "vp config --no-agent"
   },
   "dependencies": {
@@ -23,7 +23,12 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "@typescript-eslint/parser": "8.76.0",
+    "astro-eslint-parser": "3.2.0",
     "cheerio": "1.2.0",
+    "eslint": "10.17.0",
+    "outtrue": "1.1.0",
     "tailwindcss": "4.3.5",
     "tsrs": "7.1.0",
     "ultracite": "8.3.2",

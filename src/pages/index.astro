@@ -1,14 +1,14 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import BuildYourOwn from "../components/BuildYourOwn.astro";
-import Hero from "../components/Hero.astro";
-import SmallLinks from "../components/SmallLinks.astro";
-import LinkCards from "../components/LinkCards.astro";
-import QuickLinks from "../components/QuickLinks.astro";
-import ThemeLab from "../components/ThemeLab.astro";
-import Button from "../components/ui/Button.astro";
-import Icon from "../components/ui/Icon.astro";
-import { linkSections, personal } from "../content/registry.ts";
+import Layout from "@/layouts/Layout.astro";
+import BuildYourOwn from "@/components/BuildYourOwn.astro";
+import Hero from "@/components/Hero.astro";
+import SmallLinks from "@/components/SmallLinks.astro";
+import LinkCards from "@/components/LinkCards.astro";
+import QuickLinks from "@/components/QuickLinks.astro";
+import ThemeLab from "@/components/ThemeLab.astro";
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { linkSections, personal } from "@/content/registry.ts";
 
 ---
 
@@ -18,7 +18,7 @@ import { linkSections, personal } from "../content/registry.ts";
   favicon={personal.favicon}
 >
   <main
-    class="flex flex-col justify-between items-center min-h-screen w-full gap-8 md:gap-12 px-(--page-inline-padding) pb-10 sm:pb-12 md:pb-24 pt-8"
+    class="flex flex-col justify-between items-center min-h-dvh w-full gap-8 md:gap-12 px-(--page-inline-padding) pb-10 sm:pb-12 md:pb-24 pt-8"
   >
     <Hero
       githubUsername={personal.githubUsername}
@@ -36,7 +36,7 @@ import { linkSections, personal } from "../content/registry.ts";
         style={`--stagger: 4`}
       >
         <p
-          class="m-0 max-w-150 text-center font-[inherit] leading-(--font-leading) tracking-(--font-tracking) text-[color:var(--foreground)] md:text-left"
+          class="m-0 max-w-150 text-center font-[inherit] leading-(--font-leading) tracking-(--font-tracking) text-[color:var(--foreground)] md:text-start"
         >
           "{personal.slogan.words}&nbsp;
           <code
@@ -59,7 +59,7 @@ import { linkSections, personal } from "../content/registry.ts";
             aria-label="Open the source repository on GitHub"
             title="GitHub"
           >
-            <Icon name="github" size={28} class="h-7 w-7" />
+            <Icon name="github" size={28} class="size-7" />
           </Button>
         </nav>
       </div>

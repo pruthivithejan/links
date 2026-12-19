@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "../../utils/cn.ts";
+import { cn } from "@/utils/cn.ts";
 
 type CopyButtonVariant = "bare" | "icon" | "pill";
 
@@ -93,7 +93,7 @@ const classes = cn(
 
   {
     variant !== "icon" && (
-      <span class="relative inline-grid overflow-hidden text-left">
+      <span class="relative inline-grid overflow-hidden text-start">
         <span class="col-start-1 row-start-1 truncate transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[copied=true]/copy:translate-y-1 group-data-[copied=true]/copy:opacity-0">
           {label}
         </span>

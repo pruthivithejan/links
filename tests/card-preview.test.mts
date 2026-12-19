@@ -5,8 +5,8 @@ import { test } from "vite-plus/test";
 import {
   parsePreview,
   updatePreviews,
-} from "../src/features/link-previews/pipeline.ts";
-import { getKind, resolveCard } from "../src/features/link-previews/routing.ts";
+} from "@/features/link-previews/pipeline.ts";
+import { getKind, resolveCard } from "@/features/link-previews/routing.ts";
 
 test("parses quoted metadata, entities, and relative images from a website", () => {
   const preview = parsePreview(

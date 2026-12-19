@@ -1,11 +1,11 @@
 ---
-import Card from "./ui/Card.astro";
-import CardDescription from "./ui/CardDescription.astro";
-import CardHeader from "./ui/CardHeader.astro";
-import CardTitle from "./ui/CardTitle.astro";
-import Icon from "./ui/Icon.astro";
-import CopyLinkButton from "./links/CopyLinkButton.astro";
-import type { SmallLink } from "../content/schemas.ts";
+import Card from "@/components/ui/Card.astro";
+import CardDescription from "@/components/ui/CardDescription.astro";
+import CardHeader from "@/components/ui/CardHeader.astro";
+import CardTitle from "@/components/ui/CardTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
+import CopyLinkButton from "@/components/links/CopyLinkButton.astro";
+import type { SmallLink } from "@/content/schemas.ts";
 
 interface Props {
   links: SmallLink[];
@@ -33,7 +33,7 @@ const { links } = Astro.props;
             class="flex h-full cursor-pointer flex-col p-4 text-(--foreground) no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--icon-color) md:p-5"
           >
             <CardHeader class="mb-2 gap-2">
-              <Icon name={card.icon} size={24} class="h-6 w-6" />
+              <Icon name={card.icon} size={24} class="size-6" />
               <CardTitle as="h2" class="text-base sm:text-lg">
                 {card.title}
               </CardTitle>
@@ -41,7 +41,7 @@ const { links } = Astro.props;
                 class="inline-block font-mono transition-transform duration-200 group-hover:animate-[card-hover-arrow_200ms_forwards]"
                 aria-hidden="true"
               >
-                <Icon src="/arrow-right.svg" size={16} class="h-8 w-8" />
+                <Icon src="/arrow-right.svg" size={16} class="size-8" />
               </span>
             </CardHeader>
             <CardDescription class="max-w-none text-sm md:max-w-[34ch]">

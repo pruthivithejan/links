@@ -2,22 +2,40 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import satori from "satori";
+import type { CSSProperties } from "satori/jsx";
 import sharp from "sharp";
 
-import { personal } from "../content/registry.ts";
+import { personal } from "@/content/registry.ts";
 import {
   SOCIAL_FONT_FAMILY,
   SOCIAL_FONT_FILE,
-} from "../features/theme/registry.ts";
-import { SOCIAL_THEME } from "../features/theme/static.ts";
+} from "@/features/theme/registry.ts";
+import { SOCIAL_THEME } from "@/features/theme/static.ts";
 
 const width = 1200;
 const height = 630;
 const left = 112;
 const top = 56;
 const avatarSize = 96;
-const element = (type, props) => ({ type, props });
-const div = (style, children) => element("div", { style, children });
+
+interface SocialElement {
+  type: string;
+  props: {
+    children?: string | SocialElement[];
+    height?: number;
+    src?: string;
+    style: CSSProperties;
+    width?: number;
+  };
+}
+
+const element = (
+  type: string,
+  props: SocialElement["props"]
+): SocialElement => ({ type, props });
+
+const div = (style: CSSProperties, children: string | SocialElement[]) =>
+  element("div", { style, children });
 
 const avatar = async () => {
   try {

@@ -1,9 +1,9 @@
 ---
-import Avatar from "../ui/Avatar.astro";
-import Card from "../ui/Card.astro";
-import CardContent from "../ui/CardContent.astro";
-import Icon from "../ui/Icon.astro";
-import type { CardData } from "../../features/link-previews/model.ts";
+import Avatar from "@/components/ui/Avatar.astro";
+import Card from "@/components/ui/Card.astro";
+import CardContent from "@/components/ui/CardContent.astro";
+import Icon from "@/components/ui/Icon.astro";
+import type { CardData } from "@/features/link-previews/model.ts";
 
 interface Props {
   card: CardData;
@@ -38,7 +38,7 @@ const contributions = meta?.contributions?.slice(-119);
           @{username}
         </p>
       </div>
-      <Icon name="github" size={20} class="ml-auto h-5 w-5 shrink-0" />
+      <Icon name="github" size={20} class="ms-auto size-5 shrink-0" />
     </div>
 
         <div
@@ -49,7 +49,7 @@ const contributions = meta?.contributions?.slice(-119);
         >
           {contributions?.map((day) => (
             <div
-              class="gh-cell h-3 w-3 rounded-[2px]"
+              class="gh-cell size-3 rounded-xs"
               data-gh-cell
               data-level={day.level}
               title={`${day.count} contributions on ${day.date}`}
@@ -58,7 +58,7 @@ const contributions = meta?.contributions?.slice(-119);
         </div>
 
         <p
-          class="mt-auto pt-3 font-[family-name:var(--font-body)] text-[11px] text-(--text-muted)"
+          class="mt-auto pt-3 font-[family-name:var(--font-body)] text-[length:var(--font-size-card-meta)] text-(--text-muted)"
           data-gh-total
           hidden={meta?.contributionsTotal === undefined}
         >

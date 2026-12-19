@@ -1,12 +1,12 @@
 ---
-import Avatar from "../ui/Avatar.astro";
-import Card from "../ui/Card.astro";
-import CardContent from "../ui/CardContent.astro";
-import CardMedia from "../ui/CardMedia.astro";
-import CardTitle from "../ui/CardTitle.astro";
-import Icon from "../ui/Icon.astro";
-import PreviewImage from "../ui/PreviewImage.astro";
-import type { CardData } from "../../features/link-previews/model.ts";
+import Avatar from "@/components/ui/Avatar.astro";
+import Card from "@/components/ui/Card.astro";
+import CardContent from "@/components/ui/CardContent.astro";
+import CardMedia from "@/components/ui/CardMedia.astro";
+import CardTitle from "@/components/ui/CardTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
+import PreviewImage from "@/components/ui/PreviewImage.astro";
+import type { CardData } from "@/features/link-previews/model.ts";
 
 interface Props {
   card: CardData;
@@ -37,9 +37,9 @@ const banner = meta?.banner;
   }
 
   <CardContent
-    class={`px-4 pb-4 md:px-5 md:pb-4 ${banner ? "" : "pt-4"}`}
+    class:list={["px-4 pb-4 md:px-5 md:pb-4", !banner && "pt-4"]}
   >
-    <div class={`flex items-end justify-between ${banner ? "-mt-10" : ""}`}>
+    <div class:list={["flex items-end justify-between", banner && "-mt-10"]}>
       <Avatar
         name={displayName}
         src={avatar}
@@ -48,7 +48,7 @@ const banner = meta?.banner;
         size="xl"
         class="border-4 border-(--card-bg) bg-[image:var(--brand-linkedin-gradient)] text-(--brand-contrast)"
       />
-      <Icon name="linkedin" size={24} class="mb-2 h-6 w-6 shrink-0 opacity-70" />
+      <Icon name="linkedin" size={24} class="mb-2 size-6 shrink-0 opacity-70" />
     </div>
 
     <div class="mt-2 flex min-h-0 flex-1 flex-col">

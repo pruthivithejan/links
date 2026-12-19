@@ -1,6 +1,6 @@
-import { buildThemeTokens, THEME_TOKEN_KEYS } from "./colors";
-import { parseStoredTheme, themeStateSchema } from "./model";
-import type { StoredTheme, ThemeState } from "./model";
+import { buildThemeTokens, THEME_TOKEN_KEYS } from "@/features/theme/colors";
+import { parseStoredTheme, themeStateSchema } from "@/features/theme/model";
+import type { StoredTheme, ThemeState } from "@/features/theme/model";
 import {
   DEFAULT_AVATAR_ID,
   DEFAULT_FONT_ID,
@@ -20,8 +20,8 @@ import {
   THEME_STORAGE_KEY,
   themeAvatarVariables,
   themeFontVariables,
-} from "./registry";
-import type { ThemeFontId, ThemeMode } from "./registry";
+} from "@/features/theme/registry";
+import type { ThemeFontId, ThemeMode } from "@/features/theme/registry";
 
 const root = document.documentElement;
 

@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 
-import { THEME_TOKEN_KEYS } from "./colors";
+import { THEME_TOKEN_KEYS } from "@/features/theme/colors";
 import {
   THEME_AVATARS,
   THEME_FONTS,
@@ -9,13 +9,13 @@ import {
   THEME_QR_COLORS,
   THEME_QR_CORNERS,
   THEME_QR_STYLES,
-} from "./registry";
+} from "@/features/theme/registry";
 import type {
   ThemeAvatarId,
   ThemeFontId,
   ThemeMode,
   ThemePaletteId,
-} from "./registry";
+} from "@/features/theme/registry";
 
 const themeFontIdSchema = z.custom<ThemeFontId>((value) =>
   THEME_FONTS.some((font) => font.id === value)

@@ -1,4 +1,7 @@
-import { parseActivity, parseXCounts } from "./live-data.ts";
+import {
+  parseActivity,
+  parseXCounts,
+} from "@/features/link-previews/live-data.ts";
 
 const interval = 5 * 60_000;
 let lastRefresh = 0;
@@ -36,7 +39,7 @@ const updateGithub = async (card: HTMLElement, username: string) => {
 
   const cells = activity.days.map((day) => {
     const cell = document.createElement("div");
-    cell.className = "gh-cell h-3 w-3 rounded-[2px]";
+    cell.className = "gh-cell size-3 rounded-xs";
     cell.dataset.ghCell = "";
     cell.dataset.level = String(day.level);
     cell.title = `${day.count} contributions on ${day.date}`;

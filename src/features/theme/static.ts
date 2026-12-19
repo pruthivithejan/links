@@ -1,6 +1,5 @@
-import globalStyles from "../../styles/global.css?raw";
+import globalStyles from "@/styles/global.css?raw";
 
-// Read the dark source tokens used by the page, not browser-stored preferences.
 const darkTheme = /html\.dark\s*\{(?<tokens>[^}]*)\}/u.exec(globalStyles)
   ?.groups?.tokens;
 

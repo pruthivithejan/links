@@ -1,5 +1,5 @@
-import { DEFAULT_PALETTE_ID, THEME_PALETTES } from "./registry";
-import type { ThemeMode } from "./registry";
+import { DEFAULT_PALETTE_ID, THEME_PALETTES } from "@/features/theme/registry";
+import type { ThemeMode } from "@/features/theme/registry";
 
 const defaultAccent =
   THEME_PALETTES.find((palette) => palette.id === DEFAULT_PALETTE_ID)?.accent ??

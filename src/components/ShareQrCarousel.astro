@@ -1,0 +1,45 @@
+---
+import ShareQr from "@/components/ShareQr.astro";
+import Button from "@/components/ui/Button.astro";
+import { shareLinkLabel } from "@/features/share/contacts";
+
+interface Props {
+  name: string;
+  homeUrl: string;
+  contactUrl: string;
+}
+
+const { name, homeUrl, contactUrl } = Astro.props;
+---
+
+<section class="flex w-full touch-pan-y flex-col items-center" aria-label="Share QR codes" aria-roledescription="carousel" data-qr-carousel>
+  <figure class="mx-0 mb-0 mt-6 w-[85%] max-w-72" data-qr-slide aria-label="Homepage, 1 of 2" aria-roledescription="slide">
+    <a class="block overflow-hidden rounded-[calc(var(--radius-card)+0.25rem)] bg-(--qr-paper) p-1 shadow-(--material-shadow) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)" href={homeUrl} aria-label={`Open ${name}'s homepage`}>
+      <ShareQr href={homeUrl} name={name} />
+    </a>
+    <figcaption class="mt-6 flex flex-col items-center gap-1.5 text-center">
+      <span class="text-[length:var(--font-size-qr-label)] text-(--text-muted)">Scan to visit my links</span>
+      <a class="break-all text-[length:var(--font-size-qr-link)] text-(--text-strong) no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)" href={homeUrl}>{shareLinkLabel(homeUrl)}</a>
+    </figcaption>
+  </figure>
+
+  <figure class="mx-0 mb-0 mt-6 w-[85%] max-w-72" data-qr-slide aria-label="Contact card, 2 of 2" aria-roledescription="slide" hidden>
+    <a class="block overflow-hidden rounded-[calc(var(--radius-card)+0.25rem)] bg-(--qr-paper) p-1 shadow-(--material-shadow) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)" href={contactUrl} aria-label={`Download ${name}'s contact card`} download="contact.vcf">
+      <ShareQr href={contactUrl} name={name} label={`Scan to download ${name}'s contact card`} />
+    </a>
+    <figcaption class="mt-6 flex flex-col items-center gap-1.5 text-center">
+      <span class="text-[length:var(--font-size-qr-label)] text-(--text-muted)">Scan to save my contact</span>
+      <a class="break-all text-[length:var(--font-size-qr-link)] text-(--text-strong) no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)" href={contactUrl} download="contact.vcf">Download contact card</a>
+    </figcaption>
+  </figure>
+
+  <div class="mt-2 flex justify-center" data-qr-controls hidden role="group" aria-label="Choose QR code">
+    <Button variant="carousel-dot" data-qr-select="0" aria-label="Show homepage QR code" aria-pressed="true"><span class="size-1.5 rounded-full bg-(--text-muted) opacity-40 group-aria-pressed:bg-(--text-strong) group-aria-pressed:opacity-100" aria-hidden="true"></span></Button>
+    <Button variant="carousel-dot" data-qr-select="1" aria-label="Show contact card QR code" aria-pressed="false"><span class="size-1.5 rounded-full bg-(--text-muted) opacity-40 group-aria-pressed:bg-(--text-strong) group-aria-pressed:opacity-100" aria-hidden="true"></span></Button>
+  </div>
+  <span class="sr-only" data-qr-status aria-live="polite" aria-atomic="true"></span>
+  <noscript><a class="text-sm text-(--text-strong)" href={contactUrl} download="contact.vcf">Download contact card</a></noscript>
+</section>
+
+<script src="../features/share/carousel.ts"></script>
+

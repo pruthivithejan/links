@@ -1,15 +1,15 @@
 ---
-import Hero from "../components/Hero.astro";
-import ShareQr from "../components/ShareQr.astro";
-import ThemeLab from "../components/ThemeLab.astro";
-import Button from "../components/ui/Button.astro";
-import { personal } from "../content/registry";
-import { shareLinkLabel } from "../features/share/contacts";
-import Layout from "../layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import ShareQrCarousel from "@/components/ShareQrCarousel.astro";
+import ThemeLab from "@/components/ThemeLab.astro";
+import Button from "@/components/ui/Button.astro";
+import { personal } from "@/content/registry";
+import Layout from "@/layouts/Layout.astro";
 
 const name = personal.profileName || personal.githubUsername;
 const homeUrl = new URL(personal.siteUrl).href;
 const shareUrl = new URL("share/", `${homeUrl.replace(/\/$/u, "")}/`).href;
+const contactUrl = new URL("contact.vcf", `${homeUrl.replace(/\/$/u, "")}/`).href;
 ---
 
 <Layout
@@ -29,15 +29,7 @@ const shareUrl = new URL("share/", `${homeUrl.replace(/\/$/u, "")}/`).href;
       <div class="share-card" data-share-card>
       <Hero githubUsername={personal.githubUsername} profileName={personal.profileName} profileBio={personal.profileBio} compact />
 
-      <figure class="share-code">
-        <a class="share-qr-frame" href={homeUrl} aria-label={`Open ${name}'s homepage`}>
-          <ShareQr href={homeUrl} name={name} />
-        </a>
-        <figcaption>
-          <span class="share-scan-label">Scan to connect</span>
-          <a class="share-home-url" href={homeUrl}>{shareLinkLabel(homeUrl)}</a>
-        </figcaption>
-      </figure>
+      <ShareQrCarousel name={name} homeUrl={homeUrl} contactUrl={contactUrl} />
 
       </div>
 
@@ -93,41 +85,6 @@ const shareUrl = new URL("share/", `${homeUrl.replace(/\/$/u, "")}/`).href;
     flex-direction: column;
     align-items: center;
     width: 100%;
-  }
-
-  .share-code {
-    width: min(18rem, 85%);
-    margin: 1.5rem 0 0;
-  }
-
-  .share-qr-frame {
-    display: block;
-    padding: 0.25rem;
-    overflow: hidden;
-    background: #ffffff;
-    border-radius: calc(var(--radius-card) + 0.25rem);
-    box-shadow: var(--material-shadow);
-  }
-
-  figcaption {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.375rem;
-    margin-top: 1.5rem;
-    text-align: center;
-  }
-
-  .share-scan-label {
-    color: var(--text-muted);
-    font-size: 0.8125rem;
-  }
-
-  .share-home-url {
-    color: var(--text-strong);
-    font-size: 0.9375rem;
-    overflow-wrap: anywhere;
-    text-decoration: none;
   }
 
   .share-actions {

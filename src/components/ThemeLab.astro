@@ -1,4 +1,6 @@
 ---
+import Button from "@/components/ui/Button.astro";
+import { cn } from "@/utils/cn.ts";
 import {
   THEME_AVATARS,
   THEME_FONTS,
@@ -7,7 +9,7 @@ import {
   THEME_QR_COLORS,
   THEME_QR_CORNERS,
   THEME_QR_STYLES,
-} from "../features/theme/registry";
+} from "@/features/theme/registry";
 
 interface Props {
   showQrControls?: boolean;
@@ -36,7 +38,7 @@ const { showQrControls = false } = Astro.props;
   >
     <header class="tl-head">
       <h2 class="tl-title">Theme lab</h2>
-      <button
+      <Button variant="unstyled"
         type="button"
         class="tl-icon-btn"
         data-theme-close
@@ -52,7 +54,7 @@ const { showQrControls = false } = Astro.props;
         >
           <path d="M18 6 6 18M6 6l12 12"></path>
         </svg>
-      </button>
+      </Button>
     </header>
 
     <div class="tl-body">
@@ -61,7 +63,7 @@ const { showQrControls = false } = Astro.props;
         <div class="tl-seg" role="group" aria-label="Color mode">
           {
             THEME_MODES.map((mode) => (
-              <button
+              <Button variant="unstyled"
                 type="button"
                 data-mode={mode.id}
                 aria-pressed="false"
@@ -84,7 +86,7 @@ const { showQrControls = false } = Astro.props;
                   )}
                 </svg>
                 {mode.label}
-              </button>
+              </Button>
             ))
           }
         </div>
@@ -95,7 +97,7 @@ const { showQrControls = false } = Astro.props;
         <div class="tl-palettes" role="group" aria-label="Theme profiles">
           {
             THEME_PALETTES.map((palette) => (
-              <button
+              <Button variant="unstyled"
                 type="button"
                 class="tl-palette"
                 data-palette={palette.id}
@@ -157,7 +159,7 @@ const { showQrControls = false } = Astro.props;
         <div class="tl-toggles">
           <div class="tl-toggle">
             <span class="tl-toggle__label">Borders</span>
-            <button
+            <Button variant="unstyled"
               type="button"
               class="tl-switch"
               role="switch"
@@ -166,11 +168,11 @@ const { showQrControls = false } = Astro.props;
               data-theme-borders
             >
               <span class="tl-switch__thumb" aria-hidden="true"></span>
-            </button>
+            </Button>
           </div>
           <div class="tl-toggle">
             <span class="tl-toggle__label">Shadows</span>
-            <button
+            <Button variant="unstyled"
               type="button"
               class="tl-switch"
               role="switch"
@@ -179,7 +181,7 @@ const { showQrControls = false } = Astro.props;
               data-theme-shadows
             >
               <span class="tl-switch__thumb" aria-hidden="true"></span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -188,7 +190,7 @@ const { showQrControls = false } = Astro.props;
           <div class="tl-seg tl-seg--avatar" role="group" aria-label="Avatar">
             {
               THEME_AVATARS.map((preset) => (
-                <button
+                <Button variant="unstyled"
                   type="button"
                   data-avatar-preset={preset.id}
                   aria-label={`${preset.name} avatar`}
@@ -196,10 +198,10 @@ const { showQrControls = false } = Astro.props;
                   aria-pressed="false"
                 >
                   <span
-                    class={`tl-shape__glyph tl-shape__glyph--${preset.id}`}
+                    class={cn("tl-shape__glyph", `tl-shape__glyph--${preset.id}`)}
                     aria-hidden="true"
                   />
-                </button>
+                </Button>
               ))
             }
           </div>
@@ -210,7 +212,7 @@ const { showQrControls = false } = Astro.props;
         <div class="tl-toggles">
           <div class="tl-toggle">
             <span class="tl-toggle__label">Interaction sounds</span>
-            <button
+            <Button variant="unstyled"
               type="button"
               class="tl-switch"
               role="switch"
@@ -219,7 +221,7 @@ const { showQrControls = false } = Astro.props;
               data-sound-toggle
             >
               <span class="tl-switch__thumb" aria-hidden="true"></span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -258,21 +260,21 @@ const { showQrControls = false } = Astro.props;
 
     <footer class="tl-foot">
       <div class="tl-actions">
-        <button
+        <Button variant="unstyled"
           type="button"
           class="tl-action tl-action--primary"
           data-theme-shuffle
         >
           Surprise me
-        </button>
-        <button type="button" class="tl-action" data-theme-reset>
+        </Button>
+        <Button variant="unstyled" type="button" class="tl-action" data-theme-reset>
           Reset
-        </button>
+        </Button>
       </div>
     </footer>
   </section>
 
-  <button
+  <Button variant="unstyled"
     type="button"
     class="tl-trigger t-morph-plus"
     data-theme-trigger
@@ -293,7 +295,7 @@ const { showQrControls = false } = Astro.props;
       <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path>
       <path d="M1 14h6M9 8h6M17 16h6"></path>
     </svg>
-  </button>
+  </Button>
 </aside>
 
 <script src="../features/sound/controller.ts"></script>

@@ -185,7 +185,6 @@ const applyStructuredData = (
         applyPerson(preview, person, url);
       }
     } catch {
-      // Malformed JSON-LD must not discard valid Open Graph metadata.
       continue;
     }
   }
@@ -212,7 +211,6 @@ export const parsePreview = (html: string, url: string): CardPreview | null => {
     meta(["og:title", "twitter:title"]) ||
     optionalText.parse($("title").first().text());
 
-  // Authentication and challenge pages aren't profile metadata.
   if (
     title &&
     /^(?:log[ -]?in|sign[ -]?in|sign[ -]?up|join linkedin|linkedin login|facebook|instagram|x|just a moment|access denied)(?:\b|$)/iu.test(
@@ -400,8 +398,7 @@ export const updatePreviews = async (
     }
 
     try {
-      // Fetch each unique URL once, sequentially to avoid bursts to the same host.
-      // oxlint-disable-next-line no-await-in-loop
+      // oxlint-disable-next-line no-await-in-loop -- Fetch sequentially to avoid bursts to the same host.
       const preview = await fetcher(url, previous[href]);
       const retained = preview || previous[href];
 

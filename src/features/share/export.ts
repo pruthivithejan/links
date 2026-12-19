@@ -1,4 +1,4 @@
-import { GOOGLE_FONTS_HREF } from "../theme/registry";
+import { GOOGLE_FONTS_HREF } from "@/features/theme/registry";
 
 const FONT_FACE_BLOCK = /@font-face\s*\{[^}]*\}/gu;
 const FONT_FAMILY = /font-family:\s*["']?(?<family>[^;"']+)/iu;
@@ -217,6 +217,8 @@ export const captureShareCard = async (card: HTMLElement): Promise<Blob> => {
       }
     }
   }
+
+  clone.querySelector("[data-qr-controls]")?.remove();
 
   const container = document.createElement("div");
   container.setAttribute("aria-hidden", "true");

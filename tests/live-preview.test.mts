@@ -5,7 +5,7 @@ import { test } from "vite-plus/test";
 import {
   parseActivity,
   parseXCounts,
-} from "../src/features/link-previews/live-data.ts";
+} from "@/features/link-previews/live-data.ts";
 
 test("activity sorts days, excludes future days, and preserves zero totals", () => {
   const result = parseActivity(

@@ -1,4 +1,4 @@
-import { captureShareCard } from "./export";
+import { captureShareCard } from "@/features/share/export";
 
 const copyButton =
   document.querySelector<HTMLButtonElement>("[data-share-copy]");

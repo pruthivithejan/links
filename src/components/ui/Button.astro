@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "../../utils/cn.ts";
+import { cn } from "@/utils/cn.ts";
 
 type ButtonSize = "sm" | "md" | "lg";
 
-type ButtonVariant = "chip" | "ghost" | "icon" | "pill" | "plain";
+type ButtonVariant = "carousel-dot" | "chip" | "ghost" | "icon" | "pill" | "plain" | "unstyled";
 
 interface Props extends HTMLAttributes<"button"> {
   disabled?: boolean;
@@ -32,12 +32,14 @@ const {
 } = Astro.props;
 
 const variantStyles: Record<ButtonVariant, string> = {
+  "carousel-dot": "group size-11 border-0 bg-transparent focus-visible:outline-offset-4",
   chip: "h-9 rounded-(--radius-chip) bg-(--chip-bg) px-3 text-[0.8125rem] text-(--foreground) shadow-(--shadow-border) hover:bg-(--chip-bg-hover) active:bg-(--chip-bg-pressed)",
   ghost:
     "rounded-(--radius-ghost) text-(--text-muted) hover:bg-(--chip-bg) hover:text-(--text-strong)",
   icon: "size-9 rounded-(--radius-ghost) text-(--text-muted) hover:bg-(--chip-bg) hover:text-(--text-strong)",
   pill: "min-h-9 gap-2 rounded-(--radius-chip) bg-(--chip-bg) px-3.25 py-1.5 text-sm leading-6 text-(--text-muted) shadow-(--shadow-border) hover:text-(--text-strong) active:scale-[0.96]",
   plain: "",
+  unstyled: "",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -53,9 +55,9 @@ const iconOnlyStyles: Record<ButtonSize, string> = {
 };
 
 const classes = cn(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium no-underline transition-[background-color,border-color,box-shadow,color,scale] duration-150",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:pointer-events-none disabled:opacity-50",
-  "[&_img]:pointer-events-none [&_img]:shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  variant !== "unstyled" && "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium no-underline transition-[background-color,border-color,box-shadow,color,scale] duration-150",
+  variant !== "unstyled" && "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:pointer-events-none disabled:opacity-50",
+  variant !== "unstyled" && "[&_img]:pointer-events-none [&_img]:shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   variantStyles[variant],
   iconOnly ? iconOnlyStyles[size] : sizeStyles[size],
   className

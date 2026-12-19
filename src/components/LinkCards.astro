@@ -1,15 +1,15 @@
 ---
-import FacebookCard from "./cards/FacebookCard.astro";
-import GitHubCard from "./cards/GitHubCard.astro";
-import InstagramCard from "./cards/InstagramCard.astro";
-import LinkedInCard from "./cards/LinkedInCard.astro";
-import WebsiteCard from "./cards/WebsiteCard.astro";
-import XCard from "./cards/XCard.astro";
-import { cardPreviewsSchema } from '../features/link-previews/model.ts';
-import type { CardKind } from '../features/link-previews/model.ts';
-import { resolveCard } from "../features/link-previews/routing.ts";
-import cardPreviewsData from "../features/link-previews/cache.json";
-import type { LinkCard } from "../content/schemas.ts";
+import FacebookCard from "@/components/cards/FacebookCard.astro";
+import GitHubCard from "@/components/cards/GitHubCard.astro";
+import InstagramCard from "@/components/cards/InstagramCard.astro";
+import LinkedInCard from "@/components/cards/LinkedInCard.astro";
+import WebsiteCard from "@/components/cards/WebsiteCard.astro";
+import XCard from "@/components/cards/XCard.astro";
+import { cardPreviewsSchema } from '@/features/link-previews/model.ts';
+import type { CardKind } from '@/features/link-previews/model.ts';
+import { resolveCard } from "@/features/link-previews/routing.ts";
+import cardPreviewsData from "@/features/link-previews/cache.json";
+import type { LinkCard } from "@/content/schemas.ts";
 
 interface Props {
   links: LinkCard[];
