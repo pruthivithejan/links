@@ -140,7 +140,7 @@ Check for an existing SVG before adding one. Use a clean SVG with a `viewBox`, c
 
 The page title, meta description, and light/dark favicon paths are configured in `src/content/personal/profile.json`. Replace the favicon artwork in `public/` or point `favicon.light` and `favicon.dark` to your own assets; the current profile uses `public/pruthivi.svg` and `public/pruthivi-light.svg`.
 
-The social preview image is generated as `/og.png` at build time from the profile heading, site URL, and GitHub avatar. `src/pages/og.png.ts` renders the dark template using Satori and Sharp; if the avatar cannot be fetched, it falls back to an initial. Open Graph and X metadata are set in `src/layouts/Layout.astro`.
+The social preview image is generated as `/og.png` at build time from the profile heading, site URL, and GitHub avatar. `src/pages/og.png.ts` renders the dark template using Satori and Sharp, with the shared WOFF2 font and dark source tokens from `src/features/theme/static.ts`; it does not use visitors' stored theme choices. If the avatar cannot be fetched, it falls back to an initial. Open Graph and X metadata are set in `src/layouts/Layout.astro`.
 
 Review the configured links, email address, footer repository, and profile introduction for the original owner's information. Keep the project license and attribution intact.
 
@@ -149,6 +149,7 @@ Review the configured links, email address, footer repository, and profile intro
 `src/styles/global.css` owns the light/dark surface colors, typography, radii, shadows, motion tokens, and layout spacing. Tailwind v4 uses CSS-first configuration; do not introduce a Tailwind v3 configuration file.
 
 - Use the existing variables, including `--bg-page`, `--card-bg`, `--card-border`, `--text-strong`, `--text-muted`, and `--primary`, when changing the visual theme. Preserve the existing color conventions, including OKLCH where used.
+- Define colors and font families in the shared theme or font registry, and reuse those values in components and generated assets. Do not hardcode presentation colors or font families in individual components. Keep platform brand colors in shared tokens and preserve the fixed high-contrast QR colors required for scanning.
 - Local fonts live in `src/assets/fonts/`. Theme Lab modes, palettes, fonts, avatar presets, and font loading are registered in `src/features/theme/registry.ts`.
 - Theme Lab markup and styles live in `src/components/ThemeLab.astro`; validated preferences and browser behavior live in `src/features/theme/`. The head script normalizes stored preferences once, then the controller reads that same state. Choices persist in browser local storage under `links:theme-lab:v1`; they do not edit source files or change the default theme for other visitors. Use Reset when checking source defaults.
 - Theme Lab and its trigger have opaque surfaces. On mobile below `48rem`, the trigger sits at the bottom right and the panel opens upward to the viewport width minus the page's left and right padding, using `calc()` and safe-area insets. Desktop retains a compact panel at the top right.
@@ -223,6 +224,7 @@ Reuse these primitives for new UI instead of re-adding card, button, icon, avata
 ## Working rules and verification
 
 - Prefer content edits for personalizing or rearranging links. Preserve the reusable components and unrelated work in the checkout.
+- Whenever a project change affects the setup, features, customization, verification, or deployment described in the Build Your Own prompt, update the prompt between the markers in this file as the final documentation step. Keep this guide and the copied prompt aligned with the current project.
 - Keep `src/content/schemas.ts`, the validated registry, and component props in sync when introducing new content options.
 - Give interactive elements descriptive classes, data attributes, or unique IDs. Preserve keyboard access, focus restoration, ARIA state, and reduced-motion behavior.
 - For URL or link-list edits, run `bun run build` to refresh previews and validate the site. Review generated cache changes along with the content.
@@ -261,14 +263,19 @@ Work step by step. Ask me one short group of questions at a time, wait for my an
 - Run `bun install` and `bun run dev`, then open the local site in my browser.
 - Ask me to open Theme Lab and choose my base style: light or dark mode, palette or ink color, title and body fonts, avatar shape, borders, and shadows.
 - If I want a font that is not listed, offer to add it. For a local font, place the file in `src/assets/fonts/`, add an `@font-face` rule in `src/styles/global.css`, and register it in `src/features/theme/registry.ts`. For a Google font, add it to the Theme Lab registry and to the Google Fonts URL in that registry.
+- Reuse shared theme color and font tokens in components and generated assets rather than hardcoding presentation values. Keep platform brand colors in shared tokens and preserve the QR code's white background and dark ink.
 - When I confirm the look, save it as the site default in source, not only in browser local storage. Update `DEFAULT_FONT_ID`, `DEFAULT_PALETTE_ID`, and `DEFAULT_AVATAR_ID` in `src/features/theme/registry.ts`; persist the chosen palette tokens and mode defaults so every visitor sees them; and keep the values consistent between `Layout.astro` and the theme controller.
 - Ask whether Theme Lab should stay visible to visitors. If I say no, remove the `ThemeLab` component and its trigger from `src/pages/index.astro` and `src/pages/share.astro` while keeping the saved base style as the default.
+- Interaction sounds are on by default and can be toggled in Theme Lab. Ask whether I want to keep them enabled by default.
 
 4. Build and verify
 
 - Replace `src/content/personal/profile.json`, then fill all three link lists. Remove template links and the original owner's details.
 - Run `bun run build` to refresh rich-card metadata and validate the site, then run `bun run check` and fix anything that fails.
 - Refresh the metadata cache after changing URLs. If a site blocks public fetching, keep usable cached data and tell me which preview is incomplete instead of inventing details.
+- GitHub contribution activity and X follower/following counts refresh in the browser when their providers are available; other rich-card details use the build cache. Keep the cached values as fallbacks.
+- The build generates `/og.png` from my profile heading, homepage URL, GitHub avatar, and shared dark theme. Check the generated image and social metadata; the avatar falls back to an initial if it cannot be fetched.
+- Run `bunx vp test` for the preview regression tests.
 - Confirm the home page, `/share/`, Theme Lab when enabled, and the copy buttons work locally.
 
 5. Deploy to GitHub Pages
