@@ -86,26 +86,20 @@ const joined =
 
     <div class="mt-auto flex items-center gap-3 pt-2 text-[11px] text-(--text-muted)">
       {joined && <span class="truncate" data-x-joined>Joined {joined}</span>}
-      {
-        meta?.following !== undefined && (
-          <span class="ml-auto whitespace-nowrap">
+          <span class="ml-auto whitespace-nowrap" data-x-following-wrap hidden={meta?.following === undefined}>
             <b class="font-semibold text-(--foreground)" data-x-following>
-              {formatCount(meta.following)}
+              {meta?.following !== undefined ? formatCount(meta.following) : ""}
             </b>{" "}
             Following
           </span>
         )
-      }
-      {
-        meta?.followers !== undefined && (
-          <span class="whitespace-nowrap">
+          <span class="whitespace-nowrap" data-x-followers-wrap hidden={meta?.followers === undefined}>
             <b class="font-semibold text-(--foreground)" data-x-followers>
-              {formatCount(meta.followers)}
+              {meta?.followers !== undefined ? formatCount(meta.followers) : ""}
             </b>{" "}
             Followers
           </span>
         )
-      }
     </div>
   </CardContent>
 </Card>
