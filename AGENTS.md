@@ -158,6 +158,25 @@ Review the configured links, email address, footer repository, and profile intro
 - `--page-inline-padding` is shared by the page and the mobile panel: `1rem` by default, `1.5rem` from `40rem`, and `6rem` from `48rem`. Update this shared variable when changing the page gutters.
 - To ship a fixed design, set the `DEFAULT_*` values and source tokens for the intended look, then remove the `ThemeLab` component and its trigger from `src/pages/index.astro` and `src/pages/share.astro`.
 
+### Analytics
+
+Analytics is disabled by default. Add entries to `src/content/analytics/analytics.json` to load them on the homepage and share page:
+
+```json
+[
+  { "provider": "google", "id": "G-EXAMPLE123" },
+  { "provider": "umami", "id": "your-website-id" },
+  { "provider": "clarity", "id": "yourprojectid" },
+  {
+    "provider": "custom",
+    "scriptUrl": "https://analytics.example.com/script.js",
+    "attributes": { "data-site": "your-site-id" }
+  }
+]
+```
+
+Google accepts GA4 measurement IDs, and several Google IDs may be configured. Umami defaults to its cloud script; for self-hosted Umami, add `"scriptUrl": "https://your-umami-host.example/script.js"` using the URL from its tracking code. Configure at most one Clarity project. The custom option supports external scripts configured with `data-*` attributes; integrations requiring inline initialization need additional code. Entries are validated at build time. Remove entries or use `[]` to disable them. IDs and script URLs are public in the generated HTML. Configured scripts load for every visitor, including during local development, without a consent prompt; arrange any consent and privacy disclosures required for your deployment before enabling them.
+
 ### 6. Build for your host
 
 Run `bun run build` and deploy the generated `dist/` directory using your host's static-site workflow. Hosting settings belong in `astro.config.mjs` and the host configuration. If deploying under a subpath, set Astro's `base`; public assets resolve through `src/utils/asset.ts`, and local fonts are bundled from `src/assets/fonts/`, so they follow the base path. Changing `codeRepository` alone does not handle this.
@@ -188,7 +207,7 @@ There is no active Microlink hovercard pipeline, `fetch-link-previews.mjs`, or `
 
 | Path | Responsibility |
 | --- | --- |
-| `src/content/` | Personal profile, link lists, schemas, and validated registry |
+| `src/content/` | Personal profile, link lists, analytics configuration, schemas, and validated registry |
 | `src/components/Hero.astro` | Profile introduction and remote GitHub avatar |
 | `src/components/QuickLinks.astro` | Compact link pills |
 | `src/components/LinkCards.astro` | Rich-card routing and fetched metadata |
@@ -204,7 +223,8 @@ There is no active Microlink hovercard pipeline, `fetch-link-previews.mjs`, or `
 | `src/utils/asset.ts` | Resolves public asset paths against Astro's configured base path |
 | `src/components/ThemeLab.astro` | Theme Lab markup and scoped styles |
 | `src/features/theme/` | Theme option registry, preference validation, color tokens, and browser controller |
-| `src/layouts/Layout.astro` | HTML wrapper, profile metadata and icons, font loading, and initial theme restoration |
+| `src/components/Analytics.astro` | Configured analytics scripts shared by both pages |
+| `src/layouts/Layout.astro` | HTML wrapper, profile metadata and icons, analytics, font loading, and initial theme restoration |
 | `src/pages/index.astro` | Page section composition and footer |
 | `src/pages/share.astro` | Share profile layout and contact links |
 | `src/pages/og.png.ts` | Build-time social preview image |
@@ -283,6 +303,7 @@ Work step by step. Ask me one short group of questions at a time, wait for my an
 - Run `bun run build` to refresh rich-card metadata and validate the site, then run `bun run check` and fix anything that fails. The check runs Vite+ formatting, type-aware linting, type-checking, and the full Outtrue preset against scripts and Astro markup.
 - Refresh the metadata cache after changing URLs. If a site blocks public fetching, keep usable cached data and tell me which preview is incomplete instead of inventing details.
 - GitHub contribution activity and X follower/following counts refresh in the browser when their providers are available; other rich-card details use the build cache. Keep the cached values as fallbacks.
+- Ask whether I want analytics. If so, configure `src/content/analytics/analytics.json` with Google Analytics, Umami, Clarity, or a compatible custom script; explain that configured scripts load without a consent prompt and that IDs are public. Leave the array empty otherwise.
 - The build generates `/og.png` from my profile heading, homepage URL, GitHub avatar, and shared dark theme. Check the generated image and social metadata; the avatar falls back to an initial if it cannot be fetched.
 - The share page offers a swipeable QR carousel for the homepage and a public `/contact.vcf` contact card generated from my profile and links. Explain that the phone, email, bio, and links in the card are public, and verify both QR destinations and the selected-QR image export.
 - Run `bunx vp test` for the preview regression tests.

@@ -20,7 +20,8 @@ import {
 } from '@/features/theme/registry';
 import { THEME_TOKEN_KEYS } from '@/features/theme/colors';
 import { assetUrl } from '@/utils/asset.ts';
-import { personal } from '@/content/registry';
+import { analytics, personal } from '@/content/registry';
+import Analytics from '@/components/Analytics.astro';
 
 const themeBootConfig = {
 	avatars: THEME_AVATAR_VARIABLES,
@@ -91,6 +92,7 @@ const socialImageUrl = new URL(assetUrl('/og.png'), personal.siteUrl).href;
 		/>
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<Analytics entries={analytics} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href={GOOGLE_FONTS_HREF} rel="stylesheet" />

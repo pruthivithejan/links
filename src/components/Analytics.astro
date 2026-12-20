@@ -1,0 +1,45 @@
+---
+import type { z } from 'astro/zod';
+import type { analyticsSchema } from '@/content/schemas';
+
+interface Props {
+  entries: z.infer<typeof analyticsSchema>;
+}
+
+const { entries } = Astro.props;
+const googleIds = entries.filter((entry) => entry.provider === 'google').map((entry) => entry.id);
+const clarity = entries.find((entry) => entry.provider === 'clarity');
+---
+
+{googleIds.length > 0 && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleIds[0])}`}></script>
+    <script is:inline define:vars={{ googleIds }}>
+      window.dataLayer ||= [];
+
+      const gtag = (...args) => { window.dataLayer.push(args); };
+
+      gtag('js', new Date());
+
+      for (const id of googleIds) { gtag('config', id); }
+    </script>
+  </>
+)}
+{clarity && (
+  <script is:inline define:vars={{ clarityId: clarity.id }}>
+    window.clarity ||= (...args) => { (window.clarity.q ||= []).push(args); };
+
+    const clarityScript = document.createElement('script');
+
+    clarityScript.async = true;
+
+    clarityScript.src = `https://www.clarity.ms/tag/${clarityId}`;
+
+    document.head.append(clarityScript);
+  </script>
+)}
+{entries.map((entry) => entry.provider === 'umami' ? (
+  <script is:inline defer src={entry.scriptUrl ?? 'https://cloud.umami.is/script.js'} data-website-id={entry.id}></script>
+) : entry.provider === 'custom' ? (
+  <script is:inline defer src={entry.scriptUrl} {...entry.attributes}></script>
+) : null)}
